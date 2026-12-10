@@ -5,7 +5,10 @@ Technical checkpoint: [589cdb5](https://github.com/HenricTBoehm/FinRule-Bench/co
 The user reported 7/7 regression tests passing under Python 3.12.16 and
 3/3 source hashes matching at that commit. Not a new test execution.
 
-- RULE_SEMANTICS_v0.1.2.md: RSF-01 candidate definitions; not frozen.
+- RULE_SEMANTICS_v0.1.2.md: RSF-01-r3 candidate definitions; not frozen.
+- reviews/RSF01_r2_Independent_Review.md: archived Michelle document review (text retrieved from uploaded file; byte identity not established).
+- RSF01_r3_FINDINGS_DISPOSITION.md: all 12 findings tracked; proposed resolutions are not verified closures.
+- RSF01_COUNTEREXAMPLE_SUITE.md: 35 traceable synthetic scenarios, not executed tests.
 - BLIND_REFERENCE_AUDIT_v0.1.2.md: reviewer/custodian procedure.
 - reference_assessment_template.json: blank record, one per reviewer/case.
 - PILOT_PROTOCOL.md: five paired cases, 10 calls, two clean controls and three

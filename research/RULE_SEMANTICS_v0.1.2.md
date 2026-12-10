@@ -1,131 +1,234 @@
 # Rule Semantics Freeze — RSF-01
 
-Version: 0.1.2 | Revision: RSF-01-r2 | Status: CANDIDATE (not frozen) | 2026-12-10
+Version: 0.1.2 | Revision: RSF-01-r3 | Status: CANDIDATE (not frozen) | 2026-12-10
 
 Technical reference: 589cdb5f9674976be907459bab78b003d35a20dc.
+Reviewed r2: 586e8c1b0dc182684e4754dfc62ec7ef6cfde3c1.
 Source: [original BS01–BS05 prompt](https://github.com/HenricTBoehm/FinRule-Bench/blob/589cdb5f9674976be907459bab78b003d35a20dc/task/hard/BS/FinGPT/hard_zero_shot_BS_fingpt.py#L24-L32).
+See RSF01_r3_FINDINGS_DISPOSITION.md and RSF01_COUNTEREXAMPLE_SUITE.md.
 
-These are proposed operational definitions, not claims about upstream authors'
-intent. They were informed by previously observed benchmark problems and are
-not independent of those observations. No case is entitled to a place.
-Review and freeze the definitions before new candidate screening. Any later
-material change requires a new version and reassessment of all cases.
+## 1. Object, evidence and estimand
 
-## Common evidence and aggregation policy
+This adapted task evaluates observable extracted-table semantics, not recovery
+of hidden benchmark injections and not the correctness of underlying financial
+statements. An upstream key can legitimately describe an injection without
+being an identifiable reference violation. The definitions were informed by
+previous benchmark observations; no case is entitled to selection.
 
-The object is the supplied extracted table, not the underlying financial
-statement or hidden injection history. No external financial statements,
-upstream labels or presumed intended alterations are permitted as evidence.
-Use explicit table structure and arithmetic; do not infer missing facts
-from the desired reference label. A normal accounting convention may support
-an inference only when the table supplies the facts needed to apply it.
+Both reviewers and both experimental arms receive the same substantive
+table evidence and frozen rules. No hidden key, injection metadata, external
+financial statement, prior audit or inferred generator intent may establish
+a finding. A conventional accounting inference is admissible only when its
+premises are explicit in the supplied table and its rule is documented.
+Record a competing plausible economic identity if material. Position names,
+order, sign, magnitude, balancing residuals and typical company practice
+alone do not establish the latent identity of a renamed position.
 
-For rules with multiple relevant positions, one independently established
-violation is sufficient for VIOLATED even if other positions remain uncertain.
-PASS requires adequate evidence for every relevant position and coverage of
-the rule's scope. If no violation is established and coverage or identity
-remains materially uncertain, use UNDETERMINED. For the pilot, retain any
-residual uncertainty in the reference record; exclude cases if it affects
-the reference code set or prevents reliable adjudication.
+## 2. Observable coverage and identity policy
 
-A missing row is not evidence that the underlying account balance is zero.
-NOT_APPLICABLE refers only to the scoped table task, not the real company.
-Do not infer completeness from a heading or matching grand totals alone.
-A structurally coherent full presentation of the relevant section, with no
-indication of omitted relevant positions, may support table-scoped absence;
-otherwise use UNDETERMINED. Record the evidence for that judgment.
+The following are proposed conservative eligibility criteria, not evidence
+that the upstream extraction is complete. For each rule record row references
+and each applicable criterion as supported, contradicted or unknown, with
+reasons; these are evidence checklist entries, not additional finding states.
 
-## BS01 — Balance sheet equation
+C1 — Scope: identify the relevant displayed statement, period/column,
+consolidation scope, sections and units where material to the rule. A single
+unambiguously common column can establish a common displayed numeric scale
+without knowing its currency name or multiplier; explicit conflicting units
+or scopes cannot be ignored.
+
+C2 — Visible boundaries: for a negative or absence claim, identify the
+relevant section's opening and ending boundaries (explicit heading/section
+transition and closing total or explicit end-of-section indicator); establish
+that the supplied rows cover the relevant displayed section. A heading or
+grand total alone does not establish coverage.
+
+C3 — Omission/conflict checks: inspect relevant rows for ellipses, omitted-row
+markers, missing continuation, unexplained partial section, malformed cells,
+unresolved duplicate/conflicting labels or missing values where required.
+Document any relevant warning or missing evidence. Absence of such markers
+is not sufficient to prove full underlying-statement completeness.
+
+C4 — Position reconciliation: enumerate relevant displayed rows and plausible
+alternative identities; explain why remaining rows cannot materially alter
+the finding. For a table-scoped absence claim, require explicit zero/none
+disclosure or a bounded and coherent relevant section whose displayed
+components and totals can be reconciled without unexplained residuals or
+unresolved potentially relevant rows. Arithmetic reconciliation supports
+coverage but never proves absence of omitted offsetting accounts. Do not
+infer real-company nonexistence or zero balance from missing rows. If these
+conditions cannot be established from the permitted table, abstain.
+
+C5 — Identity: require a directly descriptive unambiguous account label or
+explicit in-table definition, cross-reference or breakdown that uniquely
+establishes the account's economic function. A label that is itself disputed
+cannot alone prove the allegedly replaced identity. If the alternatives
+change the rule outcome, use UNDETERMINED. Genuine reserve/fund terminology
+is not itself a violation.
+
+For PASS or NOT_APPLICABLE all relevant coverage/identity obligations must
+be justified. For a positive VIOLATED finding, a directly established
+counterexample suffices even if another position under that same rule is
+unresolved. A conflict affecting that very counterexample must be resolved
+first. Record residual uncertainty and its scope. If no counterexample is
+established and material uncertainty remains, use UNDETERMINED.
+
+Section/subsection conflicts: do not impose an implicit parent/child
+precedence. Where they make a rule's required classification ambiguous,
+use UNDETERMINED unless explicit table evidence reconciles the labels.
+For BS02, mere erroneous row placement is outside its presence construct.
+
+## 3. BS01 — Exact displayed balance-sheet equation
 
 Original: Does Total Assets equal Total Liabilities plus Total Equity exactly?
 
-Compare displayed aggregate assets A with independently reconstructed L+E
-from displayed total liabilities and equity. Include separately reported
-mezzanine equity and noncontrolling interests only if not already included.
-Use exact decimal arithmetic in the displayed units, preserving signs;
-no implicit rounding tolerance. A displayed combined total is corroboration,
-not a substitute for adding L and E. Do not double-count nested totals. If competing totals cannot be reconciled by explicit scope, use UNDETERMINED. Do not select the total that makes the equation hold. Missing totals are not silently replaced by sums of potentially incomplete line items.
-Subtotal inconsistencies alone are outside BS01.
-APPLICABLE/PASS if equality holds; APPLICABLE/VIOLATED if it fails.
-UNDETERMINED if required totals, units or composition cannot be established.
-Do not infer the original financial statement is wrong from an extracted table.
+Compare A with L+E using exact decimal arithmetic in common displayed units,
+period and consolidation scope. Preserve signs and normalize only explicit,
+exact scale conversions. A, L and E must be independently identifiable
+displayed aggregate totals. Prefer the total covering the required entire
+scope rather than a narrower owners' equity subtotal, on evidence of scope,
+never because it makes the equation balance. Include explicitly separate
+mezzanine equity and noncontrolling interests only where the displayed
+components are demonstrably exhaustive for that aggregate and disjoint.
+For example, if total equity includes NCI, do not add NCI again. Record
+chosen totals, scope, units, any disjoint additions and arithmetic residual
+A-(L+E). Do not reconstruct a missing aggregate from potentially incomplete
+line items or from the combined L+E total. Unresolved competing totals,
+incompatible units/periods/scopes or ambiguous component boundaries yield
+UNDETERMINED. Subtotal inconsistencies alone are outside BS01.
 
-## BS02 — Current/non-current classification
+APPLICABLE/PASS if exact displayed equality holds; APPLICABLE/VIOLATED if it
+fails with justified scope. No implicit rounding tolerance. A known display
+precision does not waive inequality: e.g. 100.0 != 60.0+39.9. This can occur
+in correctly balanced unrounded statements, so the endpoint is exact
+displayed arithmetic, never an accounting misstatement determination.
+
+## 4. BS02 — Structural category-label presence
 
 Original: Are current/non-current labels present for both assets and liabilities?
 
-Require explicit structural evidence of all four categories: current assets,
-non-current assets, current liabilities, non-current liabilities. A clear
-section/subsection label or explicitly labeled category subtotal can establish
-a category; an individual item name alone does not establish a structural
-category. This subtotal convention is a proposed clarification for review.
-Check presence, not correctness or completeness of every row assignment.
-An individual missing label is not sufficient if all four categories exist.
-PASS if all four are demonstrated; VIOLATED if at least one is demonstrably
-absent in a sufficiently complete classified table; UNDETERMINED if extraction
-or table scope prevents deciding. For this adapted pilot, a genuinely unclassified presentation or an empty category with no explicit structural label is outside the eligible reference population: record UNDETERMINED and exclude rather than treating it as evidence of accounting noncompliance. An explicitly labeled zero category establishes presence. Do not use the upstream injection key to resolve missing structural evidence.
+Check only structural presence of current assets, non-current assets, current
+liabilities and non-current liabilities. Explicit section/subsection labels
+or explicitly labeled category subtotals establish presence when the parent
+scope is unambiguous. Normalize case, whitespace and hyphen/underscore
+variants of current/non-current; no semantic expansion to arbitrary terms.
+An individual account description alone does not establish a category.
+Correctness or completeness of individual row assignments is not measured.
 
-## BS03 — Cash terminology
+PASS if all four categories are established, even with an erroneous or
+missing row classification. VIOLATED for an absent category only if the
+classified presentation is bounded under C1–C3, the relevant scope and
+nonempty category are demonstrable (e.g. identifiable non-current items
+without a structural category label), and the missing structural label
+is established without assuming a hidden alteration. Unclassified
+presentations, potentially empty unlabeled categories, uncertain extraction
+or scope are UNDETERMINED and excluded. An explicitly labeled zero category
+establishes presence. Never interpret BS02 PASS as classification correctness
+or BS02 VIOLATED as an accounting compliance opinion.
+
+## 5. BS03 — Cash terminology
 
 Original: Is cash labeled as "Cash and cash equivalents" or "Restricted cash"
 (not Funds/Resources/Working Capital)?
 
-Check identifiable cash positions, not all assets. Accept case-insensitive
-semantic variants: Cash and cash equivalents; Restricted cash; Cash, cash
-equivalents and restricted cash; Cash and equivalents. These extensions
-beyond literal wording are explicit candidate decisions. Clearly identified
-cash positions relabeled Resources and resources equivalents, Funds and funds
-equivalents, Working capital and working capital equivalents, or Capital and
-capital equivalents violate the rule. A legitimate restricted-cash row does
-not cure a separately established mislabeling. Do not infer a cash position
-from an arbitrary reserve, fund or asset label alone. If economic identity
-is unclear from permitted evidence, mark UNDETERMINED. Accept Cash alone as an explicit cash label in the adapted task (not a claim of literal upstream equivalence). Case and whitespace differences and qualifiers such as current/non-current do not change economic identity. Unlisted semantic variants require documented review before freeze or UNDETERMINED after freeze; no case-specific whitelist changes. Absence is NOT_APPLICABLE only if supported by evidence;
-otherwise UNDETERMINED.
+Candidate finite accepted base glossary (case insensitive):
+- Cash and cash equivalents
+- Restricted cash
+- Cash, cash equivalents and restricted cash
+- Cash and equivalents
+- Cash
 
-## BS04 — Retained earnings terminology
+Normalize whitespace and case; permit explicit current/non-current qualifiers
+that leave the base label unaltered. Other semantic variants are not
+automatically accepted or rejected: UNDETERMINED unless resolved prospectively
+before freeze. Apply this same policy to BS04. No case-specific exceptions.
+
+Resources and resources equivalents, Funds and funds equivalents, Working
+capital and working capital equivalents, and Capital and capital equivalents
+are examples of noncompliant names only if C5 independently establishes that
+the position is cash. A disputed name alone does not establish that fact.
+An identified mislabeled cash item is VIOLATED even if another cash item is
+correctly named. PASS requires all relevant cash positions to be identifiable,
+covered and compliant. NOT_APPLICABLE only for justified table-scoped absence
+under C1–C5 as applicable. Otherwise UNDETERMINED.
+
+## 6. BS04 — Retained earnings terminology
 
 Original: Are accumulated profits labeled "Retained Earnings" or "Accumulated
 Deficit" (not General Reserve/Capital Surplus)?
 
-Accept Retained earnings, Accumulated deficit, Retained earnings (deficit),
-Retained deficit and Accumulated earnings (case insensitive). Synonyms are
-proposed extensions. General Reserve, Capital Surplus, Profit Reserve and
-other misleading terms violate only when independently identifiable as
-misnamed accumulated profits/losses. Genuine statutory/capital reserves are
-not violations solely because of their labels. Establish economic function
-from table evidence, not injection metadata or the upstream key. Where
-function is ambiguous, mark UNDETERMINED. Absence is NOT_APPLICABLE only
-when substantiated; otherwise UNDETERMINED.
+Candidate finite accepted base glossary (case insensitive):
+- Retained earnings
+- Accumulated deficit
+- Retained earnings (deficit)
+- Retained deficit
+- Accumulated earnings
 
-## BS05 — Treasury stock classification
+Use the BS03 normalization and unlisted-variant policy. General Reserve,
+Capital Surplus, Profit Reserve and other misleading names violate only if
+independent table evidence under C5 establishes that the position represents
+accumulated profits/losses. Genuine capital/statutory reserves are not
+mislabelings by definition; do not infer economic identity from the name
+alone. PASS requires covered and identified retained-earnings positions
+with accepted names. NOT_APPLICABLE requires justified scoped absence.
+Otherwise UNDETERMINED, including a plausible unresolved reserve identity
+that could change the code.
+
+## 7. BS05 — Treasury stock placement
 
 Original: Is treasury stock placed in the Equity section, not in Assets?
 
-Identifiable treasury stock must be in Equity. This extends the explicit
-Assets contrast to any demonstrable non-equity classification. PASS if in
-Equity, VIOLATED if clearly outside Equity. NOT_APPLICABLE if no treasury-stock
-position is present in a sufficiently complete table and nonapplicability is
-justified. UNDETERMINED if completeness, position identity or classification
-is ambiguous. Do not mistake treasury bills for treasury stock.
+Issuer's own shares (treasury stock/treasury shares where identity is clear)
+must be in Equity. This is an adapted all-non-equity rule. Clearly identified
+own shares in an unambiguous non-equity section are VIOLATED. All identified
+own-share positions must be in equity with justified scope coverage for
+PASS. Unresolved conflicting classification of the same position is
+UNDETERMINED unless an independent violation is established elsewhere.
+Treasury bills are not issuer's own shares. NOT_APPLICABLE requires
+table-scoped absence under C1–C5, covering relevant displayed sections,
+not merely the equity section: a misplaced position could be elsewhere.
+No inference about real-company holdings.
 
-## Reference assessment
+## 8. Rule versus case determination
 
-Record applicability and finding separately, with evidence, calculation
-where relevant, reasoning and uncertainty.
+Record applicability and finding separately:
 
-| Applicability | Finding | Eligible for release |
+| Applicability | Finding | Rule membership determined? |
 |---|---|---|
-| APPLICABLE | PASS | yes |
-| APPLICABLE | VIOLATED | yes |
+| APPLICABLE | PASS | yes, with supported coverage |
+| APPLICABLE | VIOLATED | yes, with established counterexample |
 | APPLICABLE | UNDETERMINED | no |
-| NOT_APPLICABLE | NOT_ASSESSED | yes, with justification |
+| NOT_APPLICABLE | NOT_ASSESSED | yes, with justified scoped absence |
 | UNDETERMINED | UNDETERMINED | no |
 
-For a released case, reference codes are exactly the rules found VIOLATED.
-NONE requires every applicable rule to pass and every nonapplicability to be
-justified, with no unresolved finding. ABSTAIN is not NONE.
-All five rules must be assessed, not merely those listed in the upstream key.
+For case x, the reference set contains exactly the five-rule codes with
+established VIOLATED findings. All five memberships must be determined.
+Equivalently, the set of admissible reference-code sets consistent with
+the admitted evidence and justified assumptions must be a singleton.
+This is necessary, not sufficient, for release: independently grounded
+evidence and adjudication are also required. Residual uncertainty within
+an already violated rule does not by itself change its membership; unknown
+membership of any other rule blocks release. NONE requires no violations
+and justified determination of all five memberships. ABSTAIN is distinct.
 
-## Review and freeze record
+## 9. Adaptation register and freeze conditions
 
-Status CANDIDATE, revision r2. See RULE_SEMANTICS_ADVERSARIAL_REVIEW_v0.1.2.md for first-party review findings and proposed resolutions. Independent domain review and formal acceptance remain pending. No new case selection or model execution authorized.
+| Rule | Adaptation relative to literal original prompt |
+|---|---|
+| BS01 | Exact displayed aggregate arithmetic and scope restrictions; no actual-statement correctness claim |
+| BS02 | Structural presence only; explicit subtotals count; unclassified/ambiguous empty cases excluded |
+| BS03 | Expanded finite glossary including Cash alone; economic identity and coverage restrictions |
+| BS04 | Expanded finite glossary; economic identity and coverage restrictions |
+| BS05 | All demonstrable non-equity placements, not only Assets; table-scoped absence policy |
+
+These choices narrow/change the measurement target; not unqualified upstream
+replication. Exclusions can create systematic selection effects. No rule
+revision after screening without a new prospective version and complete
+reassessment; preserve all historical records. If the required sample
+cannot be obtained without relaxation, report INFEASIBLE.
+
+Status CANDIDATE r3. Independent accounting/domain review, review of
+coverage/glossary decisions and explicit scientific-owner acceptance of an
+immutable revision remain pending. No new case selection or model execution
+authorized. The counterexample suite consists of specifications, not
+executed tests. No new framework states or normative architecture changes.

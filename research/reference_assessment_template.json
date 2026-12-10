@@ -17,7 +17,17 @@
       "table_evidence": [],
       "calculation": null,
       "reasoning": null,
-      "uncertainty": null
+      "uncertainty": null,
+      "coverage_evidence": {
+        "C1": null,
+        "C2": null,
+        "C3": null,
+        "C4": null,
+        "C5": null
+      },
+      "competing_identity": null,
+      "residual_uncertainty_scope": null,
+      "selected_aggregates": null
     },
     {
       "rule": "BS02",
@@ -26,7 +36,17 @@
       "table_evidence": [],
       "calculation": null,
       "reasoning": null,
-      "uncertainty": null
+      "uncertainty": null,
+      "coverage_evidence": {
+        "C1": null,
+        "C2": null,
+        "C3": null,
+        "C4": null,
+        "C5": null
+      },
+      "competing_identity": null,
+      "residual_uncertainty_scope": null,
+      "selected_aggregates": null
     },
     {
       "rule": "BS03",
@@ -35,7 +55,17 @@
       "table_evidence": [],
       "calculation": null,
       "reasoning": null,
-      "uncertainty": null
+      "uncertainty": null,
+      "coverage_evidence": {
+        "C1": null,
+        "C2": null,
+        "C3": null,
+        "C4": null,
+        "C5": null
+      },
+      "competing_identity": null,
+      "residual_uncertainty_scope": null,
+      "selected_aggregates": null
     },
     {
       "rule": "BS04",
@@ -44,7 +74,17 @@
       "table_evidence": [],
       "calculation": null,
       "reasoning": null,
-      "uncertainty": null
+      "uncertainty": null,
+      "coverage_evidence": {
+        "C1": null,
+        "C2": null,
+        "C3": null,
+        "C4": null,
+        "C5": null
+      },
+      "competing_identity": null,
+      "residual_uncertainty_scope": null,
+      "selected_aggregates": null
     },
     {
       "rule": "BS05",
@@ -53,7 +93,17 @@
       "table_evidence": [],
       "calculation": null,
       "reasoning": null,
-      "uncertainty": null
+      "uncertainty": null,
+      "coverage_evidence": {
+        "C1": null,
+        "C2": null,
+        "C3": null,
+        "C4": null,
+        "C5": null
+      },
+      "competing_identity": null,
+      "residual_uncertainty_scope": null,
+      "selected_aggregates": null
     }
   ]
 }

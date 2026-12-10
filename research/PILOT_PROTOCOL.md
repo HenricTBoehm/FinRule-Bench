@@ -7,13 +7,12 @@ Technical reference: 589cdb5f9674976be907459bab78b003d35a20dc.
 
 Five distinct cases, each once in both arms (10 model calls). Two independently
 confirmed clean cases and three cases with distinct nonempty violation sets.
-No prior candidate has a reserved slot. Select only after RSF-01 is frozen;
+No prior candidate has a reserved slot. Report screening exclusions and permit INFEASIBLE without retrospective relaxation. Select only after RSF-01 is frozen;
 see RULE_SEMANTICS_v0.1.2.md and BLIND_REFERENCE_AUDIT_v0.1.2.md.
 
 A: ordinary rule checking with brief justification.
 B: same task, explicitly separate table evidence, inference and final judgment.
-This is a prompt-variant comparison, not independent DEA release or technical
-enforcement. Both arms use identical tables, frozen clarified rules, model
+This is a prompt-package contrast on adapted observable-table semantics, not injection recovery, independent DEA release or technical enforcement. Equal token ceilings do not establish equal reasoning effort; no isolated causal attribution to evidence/inference separation. Both arms use identical tables, frozen clarified rules, model
 version, token budget, sampling settings, tool access and FINAL format.
 Fresh context for every call; order AB / BA / AB / BA / AB.
 Freeze prompts, settings and case order before calls. No keys, injection
