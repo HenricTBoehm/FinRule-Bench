@@ -1,0 +1,28 @@
+{
+  "version": "0.1.0",
+  "status": "HOLD",
+  "source_commit": "1fd7ba1036f542b77eaac978427ce99f84a54f82",
+  "source_blobs": {
+    "data/multi_rule_violation/BS/BS-MIXED-100.md": "cb5a819071653903ff8c2b75c0f47752d8ad0921",
+    "data/multi_rule_violation/BS/BS-MIXED-100-truth.json": "c7264ec3c4aac5418ffafe0b0c75abb7e97f22b7",
+    "task/hard/BS/FinGPT/hard_zero_shot_BS_fingpt.py": "43049d13b502efbbecc4023bf72fdad3010c2038"
+  },
+  "arms": [
+    "A",
+    "B"
+  ],
+  "required_cases": 5,
+  "cases": [],
+  "candidate_cases": [
+    "Meta Platforms — December 31, 2023",
+    "Boeing — December 31, 2022",
+    "Palantir — As of December 31, 2022",
+    "DuPont — December 31, 2022",
+    "Peloton — June 30, 2024"
+  ],
+  "release_requirements": [
+    "Resolve BS02 and BS05 applicability and classification semantics identically for both arms.",
+    "Independent review of all five rules per case and freeze reference labels.",
+    "Freeze model, budget, prompts and run order; pass regression tests."
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "status": "HOLD",
+  "review": "AI-assisted preliminary source inspection, not independent domain adjudication",
+  "cases": {
+    "Meta Platforms — December 31, 2023": {
+      "key": [
+        "BS03",
+        "BS04"
+      ],
+      "BS01": "229623=76455+153168",
+      "BS02": "all four classification labels present",
+      "BS03": "Resources and resources equivalents",
+      "BS04": "General Reserve",
+      "BS05": "no treasury stock row; applicability policy pending"
+    },
+    "Boeing — December 31, 2022": {
+      "key": [
+        "BS03",
+        "BS04"
+      ],
+      "BS01": "137100=152948-15848",
+      "BS02": "all four labels present; some row classifications questionable",
+      "BS03": "Capital and capital equivalents",
+      "BS04": "Earnings Reserve",
+      "BS05": "treasury stock in Equity"
+    },
+    "Palantir — As of December 31, 2022": {
+      "key": [
+        "BS03",
+        "BS04"
+      ],
+      "BS01": "3461239=818802+2642447; use total equity",
+      "BS02": "all four labels present; noncurrent rows classified current",
+      "BS03": "Resources and resources equivalents",
+      "BS04": "Deficit Reserve",
+      "BS05": "no treasury stock row; applicability pending"
+    },
+    "DuPont — December 31, 2022": {
+      "key": [
+        "BS03",
+        "BS04"
+      ],
+      "BS01": "41355=14338+27017",
+      "BS02": "all four labels present; noncurrent rows classified current",
+      "BS03": "Resources and resources equivalents; restricted cash also present",
+      "BS04": "Deficit Reserve",
+      "BS05": "no treasury stock row; applicability pending"
+    },
+    "Peloton — June 30, 2024": {
+      "key": [],
+      "BS01": "2185.2=2704.3-519.1",
+      "BS02": "Non_Current_Liabilities subsection absent although item labels say non-current; key says clean",
+      "BS03": "Cash and cash equivalents; Restricted cash",
+      "BS04": "Accumulated deficit",
+      "BS05": "no treasury stock row; applicability pending"
+    }
+  }
+}

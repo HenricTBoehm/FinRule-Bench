@@ -1,0 +1,14 @@
+{
+  "scope": "BS-MIXED-100; non-exhaustive pre-pilot quarantine",
+  "cases": {
+    "Luckin Coffee — 2023 RMB": "BS01 subtotal injection; displayed assets and liabilities plus both equity categories equal 18291978.",
+    "Merck — 2023": "BS01 subtotal injection; not evidence of balance equation violation; missing explicit total liabilities.",
+    "Coca-Cola — 2022": "BS01 subtotal injection; BS02 removes one classification rather than all required labels.",
+    "IBM — At December 31, 2022": "BS01 subtotal injection; 105222+22021=127243.",
+    "Netflix — As of December 31, 2022": "BS01 subtotal injection; 27817367+20777401=48594768.",
+    "Lockheed Martin — December 31, 2022": "BS01 subtotal injection; 43614+9266=52880.",
+    "NVIDIA — January 30, 2022": "BS01 subtotal injection; 17575+26612=44187.",
+    "Etsy — 2023": "BS01 subtotal injection; 3229115-543715=2685400.",
+    "Snap — December 31, 2022": "BS01 subtotal injection; 5448840+2580698=8029538."
+  }
+}
