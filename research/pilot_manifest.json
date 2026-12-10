@@ -30,7 +30,10 @@
     "path": "research/RULE_SEMANTICS_v0.1.2.md",
     "id": "RSF-01",
     "status": "CANDIDATE",
-    "approved_commit": null
+    "approved_commit": null,
+    "revision": "r2",
+    "review_status": "FIRST_PARTY_REVIEW_COMPLETE_INDEPENDENT_REVIEW_PENDING",
+    "review_path": "research/RULE_SEMANTICS_ADVERSARIAL_REVIEW_v0.1.2.md"
   },
   "selection_status": "HOLD",
   "prior_candidates": [

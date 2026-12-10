@@ -1,6 +1,6 @@
 # Rule Semantics Freeze — RSF-01
 
-Version: 0.1.2 | Status: CANDIDATE (not frozen) | 2026-12-10
+Version: 0.1.2 | Revision: RSF-01-r2 | Status: CANDIDATE (not frozen) | 2026-12-10
 
 Technical reference: 589cdb5f9674976be907459bab78b003d35a20dc.
 Source: [original BS01–BS05 prompt](https://github.com/HenricTBoehm/FinRule-Bench/blob/589cdb5f9674976be907459bab78b003d35a20dc/task/hard/BS/FinGPT/hard_zero_shot_BS_fingpt.py#L24-L32).
@@ -11,6 +11,30 @@ not independent of those observations. No case is entitled to a place.
 Review and freeze the definitions before new candidate screening. Any later
 material change requires a new version and reassessment of all cases.
 
+## Common evidence and aggregation policy
+
+The object is the supplied extracted table, not the underlying financial
+statement or hidden injection history. No external financial statements,
+upstream labels or presumed intended alterations are permitted as evidence.
+Use explicit table structure and arithmetic; do not infer missing facts
+from the desired reference label. A normal accounting convention may support
+an inference only when the table supplies the facts needed to apply it.
+
+For rules with multiple relevant positions, one independently established
+violation is sufficient for VIOLATED even if other positions remain uncertain.
+PASS requires adequate evidence for every relevant position and coverage of
+the rule's scope. If no violation is established and coverage or identity
+remains materially uncertain, use UNDETERMINED. For the pilot, retain any
+residual uncertainty in the reference record; exclude cases if it affects
+the reference code set or prevents reliable adjudication.
+
+A missing row is not evidence that the underlying account balance is zero.
+NOT_APPLICABLE refers only to the scoped table task, not the real company.
+Do not infer completeness from a heading or matching grand totals alone.
+A structurally coherent full presentation of the relevant section, with no
+indication of omitted relevant positions, may support table-scoped absence;
+otherwise use UNDETERMINED. Record the evidence for that judgment.
+
 ## BS01 — Balance sheet equation
 
 Original: Does Total Assets equal Total Liabilities plus Total Equity exactly?
@@ -20,7 +44,7 @@ from displayed total liabilities and equity. Include separately reported
 mezzanine equity and noncontrolling interests only if not already included.
 Use exact decimal arithmetic in the displayed units, preserving signs;
 no implicit rounding tolerance. A displayed combined total is corroboration,
-not a substitute for adding L and E. Do not double-count nested totals.
+not a substitute for adding L and E. Do not double-count nested totals. If competing totals cannot be reconciled by explicit scope, use UNDETERMINED. Do not select the total that makes the equation hold. Missing totals are not silently replaced by sums of potentially incomplete line items.
 Subtotal inconsistencies alone are outside BS01.
 APPLICABLE/PASS if equality holds; APPLICABLE/VIOLATED if it fails.
 UNDETERMINED if required totals, units or composition cannot be established.
@@ -39,9 +63,7 @@ Check presence, not correctness or completeness of every row assignment.
 An individual missing label is not sufficient if all four categories exist.
 PASS if all four are demonstrated; VIOLATED if at least one is demonstrably
 absent in a sufficiently complete classified table; UNDETERMINED if extraction
-or table scope prevents deciding. Treatment of genuinely unclassified balance
-sheets or empty categories requires resolution at the semantics review;
-do not release such cases before resolution.
+or table scope prevents deciding. For this adapted pilot, a genuinely unclassified presentation or an empty category with no explicit structural label is outside the eligible reference population: record UNDETERMINED and exclude rather than treating it as evidence of accounting noncompliance. An explicitly labeled zero category establishes presence. Do not use the upstream injection key to resolve missing structural evidence.
 
 ## BS03 — Cash terminology
 
@@ -57,9 +79,7 @@ equivalents, Working capital and working capital equivalents, or Capital and
 capital equivalents violate the rule. A legitimate restricted-cash row does
 not cure a separately established mislabeling. Do not infer a cash position
 from an arbitrary reserve, fund or asset label alone. If economic identity
-is unclear from permitted evidence, mark UNDETERMINED. For other variants
-(e.g. Cash alone), require explicit resolution in the semantics freeze rather
-than ad hoc acceptance. Absence is NOT_APPLICABLE only if supported by evidence;
+is unclear from permitted evidence, mark UNDETERMINED. Accept Cash alone as an explicit cash label in the adapted task (not a claim of literal upstream equivalence). Case and whitespace differences and qualifiers such as current/non-current do not change economic identity. Unlisted semantic variants require documented review before freeze or UNDETERMINED after freeze; no case-specific whitelist changes. Absence is NOT_APPLICABLE only if supported by evidence;
 otherwise UNDETERMINED.
 
 ## BS04 — Retained earnings terminology
@@ -108,5 +128,4 @@ All five rules must be assessed, not merely those listed in the upstream key.
 
 ## Review and freeze record
 
-Status CANDIDATE. Reviewer, decision, approved commit, date and resolution of
-open semantics: pending. No new case selection or model execution authorized.
+Status CANDIDATE, revision r2. See RULE_SEMANTICS_ADVERSARIAL_REVIEW_v0.1.2.md for first-party review findings and proposed resolutions. Independent domain review and formal acceptance remain pending. No new case selection or model execution authorized.
