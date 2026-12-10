@@ -18,16 +18,28 @@
    reasoning and uncertainty, explicit C1–C5 evidence and scope, and any competing identity. Record reviewer identity/type, configuration,
    rule and table hashes, date and prior exposure. Lock both records before
    any key disclosure, using immutable copies and recorded SHA-256 digests.
-5. Compare the two records (including applicability and evidence), then
-   disclose upstream key to the adjudicator. Record original key, both
-   reference proposals, agreement/disagreement and resolution separately.
-   Do not overwrite original assessments or upstream data. Agreement alone
-   is not sufficient evidence; verify calculations, scope/identity evidence and source bindings. All five code memberships must be uniquely justified independently of the upstream key; neither two agreeing reviewers nor a matching key establishes reference truth.
-6. Replace a case if a material disagreement or key conflict cannot be
-   unequivocally resolved. Preserve excluded records. Any rule revision
-   requires new version and reassessment, not case-specific exceptions.
-   Do not silently relabel a disputed case; any justified reference
-   correction requires explicit documented adjudication and scope decision.
+5. Validate both completed records using validate_reference.py, then lock
+   them with SHA-256 digests and timestamps in append-only, access-controlled
+   storage. A qualified adjudicator who has not accessed the upstream key
+   reconciles the assessments using only the frozen rules and permitted table
+   evidence. Verify calculations, scope/identity evidence and source bindings;
+   agreement alone is insufficient. Lock the adjudicated primary reference
+   (all five memberships, rationale, reviewer record hashes, rule/table hashes,
+   adjudicator identity, exposure declaration, timestamp and digest) or the
+   unresolved disposition BEFORE disclosing the upstream key. Preserve the
+   original records and lock receipts. A hash detects changes but does not
+   by itself enforce immutability or prove chronology; retain access and
+   disclosure logs. No adjudicator with known prior key exposure for that
+   case may claim key-blind adjudication.
+6. Only after the primary reference lock may the custodian disclose the
+   upstream key for diagnostic comparison. Log disclosure time, key version,
+   discrepancy and eligibility decision separately. The key must not repair,
+   upgrade or relabel the primary reference. Exclude unresolved or contaminated
+   cases under the frozen criteria. Replace a case if a material conflict
+   cannot be explained without changing the locked primary reference.
+   New evidence or rubric errors require a separately versioned sensitivity
+   analysis or prospective protocol revision and reassessment; preserve the
+   original reference. No case-specific exceptions or silent relabeling.
 7. Freeze five distinct cases with all 25 case-rule pairs resolved, two
    independent records per pair (50 assessments), and two clean controls
    plus three distinct nonempty reference code sets. Additional screening

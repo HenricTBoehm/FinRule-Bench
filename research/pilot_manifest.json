@@ -16,10 +16,11 @@
   "candidate_cases": [],
   "release_requirements": [
     "Independent accounting/domain review and explicit scientific-owner acceptance of immutable RSF-01-r3 before screening; freeze eligibility and traversal order; permit INFEASIBLE.",
-    "Reassess all candidates without reserved places; two reviewers independently assess every rule before key disclosure; resolve all discrepancies or replace case.",
+    "Reassess all candidates without reserved places; validate and lock two independent assessments and the key-blind adjudicated primary reference before upstream-key disclosure. Compare diagnostically; exclude unresolved conflicts without relabeling.",
     "Freeze two clean cases and three distinct nonempty violation patterns, with complete evidence and adjudication records.",
     "Bind both prompts to frozen RSF-01 rather than original rules; implement and test paired reporting before GO.",
-    "Freeze model, budget, prompts and run order; pass regression tests."
+    "Freeze model, budget, prompts and run order; pass regression tests.",
+    "Pass reference-record validation and preserve lock/disclosure logs; record actual per-call token usage and latency where available."
   ],
   "pending_replacements": 5,
   "held_candidates": [
@@ -32,11 +33,12 @@
     "status": "CANDIDATE",
     "approved_commit": null,
     "revision": "r3",
-    "review_status": "R2_INDEPENDENT_DOCUMENT_REVIEW_COMPLETE_R3_DOMAIN_REVIEW_PENDING",
+    "review_status": "R3_TARGETED_FINAL_REVIEW_PENDING",
     "review_path": "research/RULE_SEMANTICS_ADVERSARIAL_REVIEW_v0.1.2.md",
     "independent_review_path": "research/reviews/RSF01_r2_Independent_Review.md",
     "findings_disposition_path": "research/RSF01_r3_FINDINGS_DISPOSITION.md",
-    "counterexample_suite_path": "research/RSF01_COUNTEREXAMPLE_SUITE.md"
+    "counterexample_suite_path": "research/RSF01_COUNTEREXAMPLE_SUITE.md",
+    "final_review_path": "research/RSF01_r3_FINAL_REVIEW_CHECKLIST.md"
   },
   "selection_status": "HOLD",
   "prior_candidates": [

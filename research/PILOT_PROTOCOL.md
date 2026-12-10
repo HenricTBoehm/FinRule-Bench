@@ -27,7 +27,17 @@ only B, neither correct. Denominator is five planned pairs. ABSTAIN,
 INVALID_OUTPUT and missing remain separately visible by case and arm;
 none is a primary success. Report coverage, overall and answered-only exact
 match, answered-only micro-F1 as secondary diagnostics; undefined ratios null.
-Retain raw outputs and run metadata. No confirmatory inference from n=5.
+Retain raw outputs and run metadata. For each of the ten planned calls,
+record case ID, arm, order, exact model/version, configuration, request status,
+provider-reported input/output token counts (reasoning and cached tokens
+separately where available), elapsed wall-clock latency in milliseconds,
+and any failure/retry event. Do not estimate unavailable provider counts:
+use null with a reason. Measure elapsed latency consistently from request
+start to terminal response or failure; record timeout policy and report
+failed calls separately. No unplanned replacement calls. Report realized
+token use and latency descriptively by arm and pair, alongside the primary
+endpoint; equal ceilings do not equalize realized effort. No confirmatory
+inference from n=5.
 
 ## Release boundary
 

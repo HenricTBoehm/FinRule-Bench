@@ -16,7 +16,11 @@ The user reported 7/7 regression tests passing under Python 3.12.16 and
 - pilot_manifest.json: HOLD, no released or selected cases.
 - preflight_audit.json and quarantine.json: historical findings preserved.
 
-Original benchmark and tested v0.1.1 code remain unchanged.
+Targeted r3 recheck corrections: key-blind reference lock, realized resource
+measurement, and independent reference-record validator. See
+REFERENCE_VALIDATION.md and RSF01_r3_FINAL_REVIEW_CHECKLIST.md.
+Original benchmark and tested v0.1.1 runner/parser/scorer remain unchanged.
+New validation tests require execution; historical 7/7 is not a new result.
 Run technical regression tests from repository root with:
 
     python -m unittest discover -s research/tests -v
