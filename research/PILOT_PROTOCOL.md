@@ -1,30 +1,45 @@
-# Pilot protocol — candidate v0.1.1
+# Pilot protocol — candidate v0.1.2
 
-Purpose: compare a conventional rule-checking prompt (A) with a PADC/DEA-inspired
-prompt (B), not technical enforcement or independent adjudication. Both arms
-receive identical table, original BS01–BS05 definitions and final answer contract.
-A is an adapted baseline, not the original benchmark parser. B is prompt-level
-role differentiation only. Freeze model/version, sampling, token budget, context,
-tool access and order before any calls; fresh isolated contexts, one call per
-case and arm, alternate arm order. No reference labels, injection details or
-quarantine records in prompts. Public benchmark contamination remains possible.
+Status: GO for preparation; HOLD for model execution.
+Technical reference: 589cdb5f9674976be907459bab78b003d35a20dc.
 
-Preflight: compare each rule, displayed table and key; document applicability,
-ambiguity and observed errors separately from injected errors. Do not silently
-expand BS01 to subtotal checks or BS02 to row-level correctness. Resolve the
-meaning of absent treasury stock and naming variants before release. Five distinct
-cases only after independent domain review; exclude quarantined cases from both
-arms. Freeze source blobs and case labels. Current candidate list is purposive,
-not representative; do not infer general superiority. Palantir is quarantined because exact BS01 equality fails by 10 despite the upstream key. Peloton is held outside the active candidate list pending BS02 clarification. Two replacement slots remain open; no case is released.
+## Design
 
-Output: exactly one terminal FINAL line with distinct BS01–BS05 codes, NONE,
-or ABSTAIN. All other text retained but excluded from primary code parsing.
-Malformed/missing responses are INVALID_OUTPUT, not NONE. Report coverage,
-abstention, invalid/missing counts, all-planned exact match (nonanswers not
-successes), answered-only exact match and answered-only micro-F1. Undefined
-ratios are null. Retain all raw responses externally with run metadata.
-Do not publish held-out labels to model context. No significance claims from n=5.
+Five distinct cases, each once in both arms (10 model calls). Two independently
+confirmed clean cases and three cases with distinct nonempty violation sets.
+No prior candidate has a reserved slot. Select only after RSF-01 is frozen;
+see RULE_SEMANTICS_v0.1.2.md and BLIND_REFERENCE_AUDIT_v0.1.2.md.
 
-Release remains HOLD pending semantic review, model settings and executed tests.
+A: ordinary rule checking with brief justification.
+B: same task, explicitly separate table evidence, inference and final judgment.
+This is a prompt-variant comparison, not independent DEA release or technical
+enforcement. Both arms use identical tables, frozen clarified rules, model
+version, token budget, sampling settings, tool access and FINAL format.
+Fresh context for every call; order AB / BA / AB / BA / AB.
+Freeze prompts, settings and case order before calls. No keys, injection
+details, prior assessments or quarantine records in model context.
+Public benchmark contamination remains possible.
 
-The synthetic GO-path regression uses five fabricated cases and ten simulated replies in an isolated temporary directory. It does not release the real manifest or constitute model evidence.
+## Evaluation
+
+Primary outcome: exact match of terminal FINAL codes against the released
+reference set. Report five paired outcomes as counts: both correct, only A,
+only B, neither correct. Denominator is five planned pairs. ABSTAIN,
+INVALID_OUTPUT and missing remain separately visible by case and arm;
+none is a primary success. Report coverage, overall and answered-only exact
+match, answered-only micro-F1 as secondary diagnostics; undefined ratios null.
+Retain raw outputs and run metadata. No confirmatory inference from n=5.
+
+## Release boundary
+
+The existing v0.1.1 runner/parser/scorer/tests remain unchanged. The runner
+still extracts the original rules and uses the old prompt variant, and the
+scorer does not yet emit the proposed paired summary. Before GO a separate
+technical change must bind the frozen rules, match the arm definitions,
+implement paired reporting and pass regression tests. Do not use the legacy
+GO path as evidence of v0.1.2 conformance.
+
+The previous preflight audit is historical, not a blinded reference record.
+No cases released. Palantir remains quarantined; Peloton is held pending
+semantics and independent review. The genuine manifest remains HOLD.
+No model calls. No changes to original benchmark files.

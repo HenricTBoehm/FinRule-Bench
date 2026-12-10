@@ -1,22 +1,26 @@
-# Adapted FinRule-Bench pilot (v0.1.1)
+# Adapted FinRule-Bench pilot (v0.1.2 preparation)
 
-Status: HOLD for model execution. Original benchmark files are unchanged.
-Run from repository root with Python 3.10+ and no third-party packages:
+GO for rule-semantics review; HOLD for selection and model execution.
+Technical checkpoint: [589cdb5](https://github.com/HenricTBoehm/FinRule-Bench/commit/589cdb5f9674976be907459bab78b003d35a20dc).
+The user reported 7/7 regression tests passing under Python 3.12.16 and
+3/3 source hashes matching at that commit. Not a new test execution.
+
+- RULE_SEMANTICS_v0.1.2.md: RSF-01 candidate definitions; not frozen.
+- BLIND_REFERENCE_AUDIT_v0.1.2.md: reviewer/custodian procedure.
+- reference_assessment_template.json: blank record, one per reviewer/case.
+- PILOT_PROTOCOL.md: five paired cases, 10 calls, two clean controls and three
+  distinct violation sets; paired exact-match reporting.
+- pilot_manifest.json: HOLD, no released or selected cases.
+- preflight_audit.json and quarantine.json: historical findings preserved.
+
+Original benchmark and tested v0.1.1 code remain unchanged.
+Run technical regression tests from repository root with:
 
     python -m unittest discover -s research/tests -v
+
     python -m research.run_pilot
 
-The second command intentionally refuses execution until the manifest and audit
-are released. After release it emits ten prompts without answer keys. Run
-externally using the frozen model configuration, save raw replies as a JSON
-array of objects with company, arm and reply, and score with:
-
-    python -m research.run_pilot --responses replies.json
-
-This is a technical feasibility pilot, not a replication or confirmatory
-study. Three active candidates remain provisional; two replacement slots are open. Palantir is quarantined and Peloton held pending BS02 clarification.
-See PILOT_PROTOCOL.md, quarantine.json and preflight_audit.json.
-No model calls have been performed. Tests are supplied; execution status must
-be recorded separately. No framework-level normative changes.
-
-The synthetic GO-path test exercises preparation and paired scoring without editing the real manifest or calling models.
+The second command must block with HOLD. The old runner is not yet aligned
+with frozen clarified rules or revised prompts; paired summary still needs
+implementation. Do not switch to GO merely by changing status flags.
+No experiment has run; no framework-level normative change.

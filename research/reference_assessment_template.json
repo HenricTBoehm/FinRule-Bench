@@ -1,0 +1,59 @@
+{
+  "schema_version": "0.1.2",
+  "case_id": null,
+  "reviewer_id": null,
+  "reviewer_type": null,
+  "configuration": null,
+  "prior_exposure": null,
+  "rule_version": null,
+  "rule_sha256": null,
+  "table_sha256": null,
+  "completed_at": null,
+  "assessments": [
+    {
+      "rule": "BS01",
+      "applicability": null,
+      "finding": null,
+      "table_evidence": [],
+      "calculation": null,
+      "reasoning": null,
+      "uncertainty": null
+    },
+    {
+      "rule": "BS02",
+      "applicability": null,
+      "finding": null,
+      "table_evidence": [],
+      "calculation": null,
+      "reasoning": null,
+      "uncertainty": null
+    },
+    {
+      "rule": "BS03",
+      "applicability": null,
+      "finding": null,
+      "table_evidence": [],
+      "calculation": null,
+      "reasoning": null,
+      "uncertainty": null
+    },
+    {
+      "rule": "BS04",
+      "applicability": null,
+      "finding": null,
+      "table_evidence": [],
+      "calculation": null,
+      "reasoning": null,
+      "uncertainty": null
+    },
+    {
+      "rule": "BS05",
+      "applicability": null,
+      "finding": null,
+      "table_evidence": [],
+      "calculation": null,
+      "reasoning": null,
+      "uncertainty": null
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "version": "0.1.1",
+  "version": "0.1.2",
   "status": "HOLD",
   "source_commit": "1fd7ba1036f542b77eaac978427ce99f84a54f82",
   "source_blobs": {
@@ -13,18 +13,31 @@
   ],
   "required_cases": 5,
   "cases": [],
-  "candidate_cases": [
+  "candidate_cases": [],
+  "release_requirements": [
+    "Adversarial review and freeze RSF-01 before screening or selecting cases.",
+    "Reassess all candidates without reserved places; two reviewers independently assess every rule before key disclosure; resolve all discrepancies or replace case.",
+    "Freeze two clean cases and three distinct nonempty violation patterns, with complete evidence and adjudication records.",
+    "Bind both prompts to frozen RSF-01 rather than original rules; implement and test paired reporting before GO.",
+    "Freeze model, budget, prompts and run order; pass regression tests."
+  ],
+  "pending_replacements": 5,
+  "held_candidates": [
+    "Peloton — June 30, 2024"
+  ],
+  "technical_reference": "589cdb5f9674976be907459bab78b003d35a20dc",
+  "rule_semantics": {
+    "path": "research/RULE_SEMANTICS_v0.1.2.md",
+    "id": "RSF-01",
+    "status": "CANDIDATE",
+    "approved_commit": null
+  },
+  "selection_status": "HOLD",
+  "prior_candidates": [
     "Meta Platforms — December 31, 2023",
     "Boeing — December 31, 2022",
     "DuPont — December 31, 2022"
   ],
-  "release_requirements": [
-    "Resolve BS02 and BS05 applicability and classification semantics identically for both arms.",
-    "Independent review of all five rules per case and freeze reference labels.",
-    "Freeze model, budget, prompts and run order; pass regression tests."
-  ],
-  "pending_replacements": 2,
-  "held_candidates": [
-    "Peloton — June 30, 2024"
-  ]
+  "required_clean": 2,
+  "required_distinct_nonempty_patterns": 3
 }
