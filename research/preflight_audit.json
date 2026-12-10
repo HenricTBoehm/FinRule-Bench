@@ -29,11 +29,18 @@
         "BS03",
         "BS04"
       ],
-      "BS01": "3461239=818802+2642447; use total equity",
+      "BS01": "VIOLATED: 818802 + 2642447 = 3461249, not 3461239; difference 10; upstream key omits BS01. Prior audit arithmetic was wrong.",
       "BS02": "all four labels present; noncurrent rows classified current",
       "BS03": "Resources and resources equivalents",
       "BS04": "Deficit Reserve",
-      "BS05": "no treasury stock row; applicability pending"
+      "BS05": "no treasury stock row; applicability pending",
+      "status": "QUARANTINED",
+      "observed_codes": [
+        "BS01",
+        "BS03",
+        "BS04"
+      ],
+      "disposition": "Exclude; preserve original key. No silent relabeling."
     },
     "DuPont — December 31, 2022": {
       "key": [
@@ -52,7 +59,9 @@
       "BS02": "Non_Current_Liabilities subsection absent although item labels say non-current; key says clean",
       "BS03": "Cash and cash equivalents; Restricted cash",
       "BS04": "Accumulated deficit",
-      "BS05": "no treasury stock row; applicability pending"
+      "BS05": "no treasury stock row; applicability pending",
+      "status": "HOLD",
+      "disposition": "Not an approved clean control; clarify BS02 before reconsideration."
     }
   }
 }

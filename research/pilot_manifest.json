@@ -1,5 +1,5 @@
 {
-  "version": "0.1.0",
+  "version": "0.1.1",
   "status": "HOLD",
   "source_commit": "1fd7ba1036f542b77eaac978427ce99f84a54f82",
   "source_blobs": {
@@ -16,13 +16,15 @@
   "candidate_cases": [
     "Meta Platforms — December 31, 2023",
     "Boeing — December 31, 2022",
-    "Palantir — As of December 31, 2022",
-    "DuPont — December 31, 2022",
-    "Peloton — June 30, 2024"
+    "DuPont — December 31, 2022"
   ],
   "release_requirements": [
     "Resolve BS02 and BS05 applicability and classification semantics identically for both arms.",
     "Independent review of all five rules per case and freeze reference labels.",
     "Freeze model, budget, prompts and run order; pass regression tests."
+  ],
+  "pending_replacements": 2,
+  "held_candidates": [
+    "Peloton — June 30, 2024"
   ]
 }

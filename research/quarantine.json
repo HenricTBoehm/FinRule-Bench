@@ -9,6 +9,7 @@
     "Lockheed Martin — December 31, 2022": "BS01 subtotal injection; 43614+9266=52880.",
     "NVIDIA — January 30, 2022": "BS01 subtotal injection; 17575+26612=44187.",
     "Etsy — 2023": "BS01 subtotal injection; 3229115-543715=2685400.",
-    "Snap — December 31, 2022": "BS01 subtotal injection; 5448840+2580698=8029538."
+    "Snap — December 31, 2022": "BS01 subtotal injection; 5448840+2580698=8029538.",
+    "Palantir — As of December 31, 2022": "BS01 key conflict: 818802+2642447=3461249, displayed assets and combined total 3461239; exact equality fails by 10. Original key preserved."
   }
 }
