@@ -4,7 +4,7 @@
   "order": ["AB", "BA", "AB", "BA", "AB"],
   "model": {
     "provider": "OpenAI Responses API",
-    "model_id": "gpt-5.4-mini-2026-03-17",
+    "model_id": "gpt-5.4-nano-2026-03-17",
     "version": "2026-03-17",
     "max_output_tokens": 1536,
     "sampling": {"temperature": 0, "reasoning_effort": "none"},

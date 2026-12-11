@@ -1,7 +1,7 @@
 {
   "status": "HOLD_PENDING_EXPLICIT_OWNER_APPROVAL",
   "sha256": {
-    "research/csfp01/config.proposed.json": "a225117cc831827617308d5c924c716d8ee655eea5d91b1e3f7c541977877f95",
+    "research/csfp01/config.proposed.json": "1d38c316ddfb19024d1bd19ff9655732b5e84cf290f576768800b22886baca10",
     "research/csfp01/reference/manifest.json": "443f90865719ee457f2ee89e0ff15be2b1f9d85b72fe3950417139d2c3c8317f",
     "research/RULE_SEMANTICS_v0.1.2.md": "97279868234539f1c79c57a6fef96ae0987638269f8b5d9730ff1814e41ec986",
     "research/csfp01/prompt_definitions.json": "7efb01c7c2fd41981eff46598dd994247dbf835a25ed50659cae4928eeacd522",
