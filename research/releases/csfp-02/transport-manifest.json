@@ -1,0 +1,13 @@
+{
+  "files_sha256": {
+    "README.md": "ded14f88b6330ace60c65813d46415532f8341c542517ee7aa7c460639283758",
+    "execution_config.json": "2e5710ce42961d474187cf61414e32cd675d0dd0c16dc061dea56bc134b7a07d",
+    "jobs.json": "86f4c4a382bfc7827ab366f8dfa2cbdafb877fa06f61edb9ec02d12c8ba72cc7",
+    "run_csfp02.py": "f4c1dba973a671d59359a16f19e2bd7b0a84822398ff07da551d46cd304f7be3",
+    "transport_core.py": "e9d62c1b7bac0e98302eab35503c63d3f314d9fbafb4a430ad6289978292ab09"
+  },
+  "format": "CSFP-02-transport-v1",
+  "status": "HOLD",
+  "study_id": "CSFP-02",
+  "transport_source_commit": "0918b54116e788330d053e6a72d1f5b3e4edcf15"
+}

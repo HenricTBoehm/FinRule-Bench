@@ -1,0 +1,29 @@
+{
+  "code_sha256": {
+    "research/csfp02/IMPLEMENTATION_CLARIFICATIONS.md": "1a616c4f97b65414037556364c6ce190ef6232a508d096bef09b48e0f5941c54",
+    "research/csfp02/STATISTICAL_ANALYSIS_PLAN.md": "36102888d9caa00fcc9b7350b0d9f105dd2933f0a1b9c5c1ffc1d5845d846182",
+    "research/csfp02/analysis.py": "30d557c078b0564b2fdda632d22a4b1d8f2f758868c1ef8513715be53eb341e5",
+    "research/csfp02/diagnostic_packet.py": "c1eae3cd372becdaa033483e4c7bd476d83c3e4de866db4859ab480c385421b4",
+    "research/output_contract.py": "2b367b41081ca370988f18922a8ced18026ec083988fce52490afd2b5e8ae121",
+    "research/scorer.py": "df0062aa6a3ae267e693a578c2904e6a0b529afd82e588fb8ba77be8f9484bb2"
+  },
+  "diagnostic_sampling": {
+    "algorithm": "sha256-ranked-hamilton-stratified-SRSWOR-v1",
+    "base_target": 40,
+    "frame": "200 response IDs; stratified by case stratum x observed outcome category",
+    "postrun_order": "Lock closed scoring outcomes; select and hash sample before diagnostics; preserve supplemental IDs separately.",
+    "seed": "CSFP-02-diagnostic-20261211-8081acbb",
+    "selection_status": "NOT_GENERATED_NO_TERMINAL_OUTCOMES"
+  },
+  "interval_doi": "https://doi.org/10.1002/(SICI)1097-0258(19981130)17:22%3C2635::AID-SIM954%3E3.0.CO;2-C",
+  "interval_method": "Newcombe 1998 paired score, Method 10 (continuity correction to positive phi)",
+  "job_packet_sha256": "86f4c4a382bfc7827ab366f8dfa2cbdafb877fa06f61edb9ec02d12c8ba72cc7",
+  "primary_contrast": "B minus A",
+  "primary_endpoint": "Exact full set, including NONE; all 100 planned pairs",
+  "reference_manifest_sha256": "48a063a53d74a3d15a30d0df0d37343a72df5b617b551de17f59b6e4a7445016",
+  "score_plan_sha256": "5cb9a5c18db9d81defd01ff0a455bb1a2f61ac154f6621edc4a92d912ed1bfa7",
+  "source_commit": "0918b54116e788330d053e6a72d1f5b3e4edcf15",
+  "status": "ANALYSIS_SPEC_FROZEN_AWAITING_TERMINAL_OUTCOMES",
+  "study_id": "CSFP-02",
+  "test": "Two-sided exact McNemar"
+}
