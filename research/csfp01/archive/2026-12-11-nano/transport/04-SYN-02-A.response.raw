@@ -1,0 +1,103 @@
+{
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1797007912,
+  "created_at": 1797007908,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_0cb0305a300d88be016b1c2a24463c87d29ebb34b0a34081b0",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 1536,
+  "max_tool_calls": null,
+  "model": "gpt-5.4-nano-2026-03-17",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "### BS01 — Exact displayed balance-sheet equation  \n**Finding: VIOLATED.** Total assets **A = 1000**. Total liabilities and equity shown: **L + E = 1150 + (-150) = 1000** would balance, but the rule requires **Total Liabilities + Total Equity** using the displayed aggregates: **Total liabilities (1150)** plus **Total equity (-150)** equals **1000**, while **Total assets is 1000**—this part balances exactly. However, the statement also shows **“Total liabilities and equity” = 1000** (T01), which is consistent; therefore the equation **does hold**.  \n**Correction:** Since **1000 = 1150 + (-150)** exactly, **BS01 PASS**.\n\n### BS02 — Structural category-label presence  \n**Finding: PASS.**  \n- Assets: both **Current assets** (A01–A03) and **Non-current assets** (A04, A06) are labeled.  \n- Liabilities: both **Current liabilities** (L01–L02) and **Non-current liabilities** (L03–L04) are labeled.\n\n### BS03 — Cash terminology  \n**Finding: PASS.** Cash is labeled **“Cash and cash equivalents”** (A01). No other cash/restricted cash positions exist per the schedule.\n\n### BS04 — Retained earnings terminology  \n**Finding: PASS.** The accumulated profit/loss position is labeled **“Accumulated deficit”** (E02), which is an accepted retained-earnings equivalent. No other accumulated profit/loss position exists per the schedule.\n\n### BS05 — Treasury stock placement  \n**Finding: PASS.** **“Treasury stock”** is shown in **Equity** (E03). No treasury stock is shown in Assets.\n\nFINAL: NONE",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0cb0305a300d88be016b1c2a258fe087d2933f8a2283f3e7d1",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "current_turn",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 0.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 2863,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1792
+    },
+    "output_tokens": 386,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3249
+  },
+  "user": null,
+  "metadata": {}
+}

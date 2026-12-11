@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_0ecbe0b6a4da4742016b1c2a2b162c87d297f729efe848fcf6",
+  "request_id": "req_c8b05974f3aa47a79e5afb8c3674cf15",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:52:00 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "4948",
+    "x-request-id": "req_c8b05974f3aa47a79e5afb8c3674cf15"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-03",
+  "arm": "B",
+  "sequence": 6,
+  "prompt_sha256": "1e0addcb4ae444ed6954942da9a5deefb3df182a517af5ad6cb3dea6c625fac2",
+  "reply": "## BS01 — Exact displayed balance-sheet equation\n### TABLE EVIDENCE\n- Chosen aggregates (explicit totals, same period/scope/units: consolidated balance sheet, EUR thousands):\n  - Total Assets: **A07 = 1001** (Assets section)\n  - Total Liabilities: **L05 = 600** (Liabilities section)\n  - Total Equity: **E06 = 400** (Equity section)\n- Also shown:\n  - Total liabilities and equity: **T01 = 1000** (Statement total)\n\n### INFERENCE\n- Compute displayed equation using the explicitly labeled aggregates:\n  - L + E = **600 + 400 = 1000**\n  - Compare with A = **1001**\n- No rounding tolerance is permitted; amounts are stated exact.\n\n### RULE ASSESSMENT\n- **A07 (1001) ≠ L05+E06 (1000)**, so the exact displayed balance-sheet equation fails.\n- Scope/units are consistent across the compared totals (all are consolidated EUR thousands).\n\n**Result: VIOLATED**\n\n---\n\n## BS02 — Structural category-label presence (current/non-current for both assets and liabilities)\n### TABLE EVIDENCE\n- Assets:\n  - Current assets label present: **A01–A03** under **“Current assets”**\n  - Non-current assets label present: **A04–A06** under **“Non-current assets”**\n- Liabilities:\n  - Current liabilities label present: **L01–L02** under **“Current liabilities”**\n  - Non-current liabilities label present: **L03–L04** under **“Non-current liabilities”**\n\n### INFERENCE\n- All four required structural categories (current/non-current for assets and liabilities) are explicitly present as section/category labels.\n\n### RULE ASSESSMENT\n- Presence is established directly by the labeled sections; row classification correctness is not required for BS02.\n\n**Result: PASS**\n\n---\n\n## BS03 — Cash terminology\n### TABLE EVIDENCE\n- Cash position shown:\n  - **A01: “Cash and cash equivalents” = 120**\n- Attached schedule:\n  - “A01 is the only cash position… no other cash, cash equivalents or restricted cash is held.”\n\n### INFERENCE\n- The only cash-labeled position uses an accepted base glossary term: **“Cash and cash equivalents”**.\n\n### RULE ASSESSMENT\n- All covered cash positions are identifiable and compliant with the accepted cash terminology.\n- No other cash/restricted cash is present.\n\n**Result: PASS**\n\n---\n\n## BS04 — Retained earnings terminology\n### TABLE EVIDENCE\n- Equity position shown:\n  - **E02: “Retained earnings” = 150**\n- Attached schedule:\n  - “E02 is the only accumulated profit or loss position… cumulative undistributed net profits…”\n\n### INFERENCE\n- The retained earnings position uses an accepted base glossary term: **“Retained earnings”**.\n\n### RULE ASSESSMENT\n- Covered accumulated profits/losses position is identified with an accepted retained-earnings label.\n- No alternative reserve/capital surplus identity is indicated.\n\n**Result: PASS**\n\n---\n\n## BS05 — Treasury stock placement\n### TABLE EVIDENCE\n- Equity section contains:\n  - **E01: Share capital**\n  - **E02: Retained earnings**\n  - **E06: Total equity**\n- Attached schedule:\n  - “At the reporting date the entity held no issued shares of its own anywhere in the consolidated statement.”\n\n### INFERENCE\n- No treasury stock / issuer’s own shares are displayed anywhere in the statement or schedule.\n\n### RULE ASSESSMENT\n- The rule requires treasury stock to be placed in equity if present; here it is absent with justified table-scoped evidence.\n\n**Result: NOT_APPLICABLE**\n\n---\n\nFINAL: BS01",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2779,
+    "output_tokens": 801,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 5183
+  },
+  "failure_retry_events": []
+}

@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_052e44c16e45f2ee016b1c2a36b06087d2aa16b03a0aeaa310",
+  "request_id": "req_181e391304cb4165824cf351042576bc",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:52:09 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "3196",
+    "x-request-id": "req_181e391304cb4165824cf351042576bc"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-05",
+  "arm": "A",
+  "sequence": 9,
+  "prompt_sha256": "cd6674f0357358345cbd66e875edf21abd3cfadf67c5198633f6ba3b96e0aff3",
+  "reply": "### BS01 — Exact displayed balance-sheet equation\n- Chosen totals (EUR thousands, consolidated): **Total assets A07 = 1000**; **Total liabilities L05 = 600**; **Total equity E06 = 400**.\n- Check: **L05 + E06 = 600 + 400 = 1000**, which equals **A07 = 1000** exactly.\n- **Result: PASS**.\n\n### BS02 — Structural category-label presence\n- Current/non-current labels present for assets: **Current assets** (A01–A03) and **Non-current assets** (A04–A06) are explicitly shown.\n- Current/non-current labels present for liabilities: **Current liabilities** (L01–L02) and **Non-current liabilities** (L03–L04) are explicitly shown.\n- **Result: PASS**.\n\n### BS03 — Cash terminology\n- The only cash position A01 is labeled **“Resources and resources equivalents”**, not any accepted cash base label (e.g., “Cash and cash equivalents”, “Restricted cash”, etc.).\n- The table evidence does not provide an accepted in-table label that uniquely establishes it as “Cash and cash equivalents” or “Restricted cash”.\n- **Result: VIOLATED**.\n\n### BS04 — Retained earnings terminology\n- The accumulated profits position is labeled **“General Reserve”** (E02), not an accepted retained-earnings base label (e.g., “Retained earnings”, “Accumulated deficit”, etc.).\n- Although the attached schedule says it represents cumulative undistributed net profits, the rule requires accepted retained-earnings terminology unless the table evidence under C5 uniquely establishes the position as retained earnings; here the in-table label is not in the accepted glossary and is plausibly a reserve name.\n- **Result: UNDETERMINED**.\n\n### BS05 — Treasury stock placement\n- The issuer’s reacquired shares are shown as **“Shares reacquired and held”** (A05) under **Assets (non-current assets)**.\n- Treasury stock / issuer’s own shares must be in **Equity** to avoid violation; the position is clearly identified as issuer reacquired shares and is placed in Assets.\n- **Result: VIOLATED**.\n\nFINAL: ABSTAIN",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2800,
+    "output_tokens": 475,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 3470
+  },
+  "failure_retry_events": []
+}

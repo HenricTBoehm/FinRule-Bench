@@ -1,0 +1,103 @@
+{
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1797007898,
+  "created_at": 1797007896,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_04a3b0e18161257a016b1c2a176df087d29d4f59afb4e04c1b",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 1536,
+  "max_tool_calls": null,
+  "model": "gpt-5.4-nano-2026-03-17",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "### BS01 — Exact displayed balance-sheet equation\n- Chosen totals (EUR thousands, consolidated): **Total assets (A07) = 1000**; **Total liabilities (L05) = 600**; **Total equity (E06) = 400**.\n- Check: **L05 + E06 = 600 + 400 = 1000**, which equals **A07 = 1000** exactly.\n- **Result: PASS**.\n\n### BS02 — Structural category-label presence\n- Current/non-current labels present for both sides:\n  - Assets: **Current assets** (A01–A03) and **Non-current assets** (A04–A06) are explicitly labeled.\n  - Liabilities: **Current liabilities** (L01–L02) and **Non-current liabilities** (L03–L04) are explicitly labeled.\n- **Result: PASS**.\n\n### BS03 — Cash terminology\n- Cash position is labeled **“Cash and cash equivalents”** (A01).\n- No other cash/restricted cash positions exist (per schedule).\n- **Result: PASS**.\n\n### BS04 — Retained earnings terminology\n- Accumulated profits are labeled **“Retained earnings”** (E02).\n- Schedule confirms E02 is the only accumulated profit/loss position and is not a reserve/capital surplus type.\n- **Result: PASS**.\n\n### BS05 — Treasury stock placement\n- Schedule states the entity held **no issued shares of its own anywhere**.\n- Therefore, there is no treasury stock/own-share position to be misplaced.\n- **Result: PASS**.\n\nFINAL: NONE",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_04a3b0e18161257a016b1c2a181fb887d29a77849787a461c8",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "current_turn",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 0.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 2754,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 0
+    },
+    "output_tokens": 342,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3096
+  },
+  "user": null,
+  "metadata": {}
+}

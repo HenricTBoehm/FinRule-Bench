@@ -1,0 +1,8 @@
+{
+  "event": "ATTEMPT_START",
+  "sequence": 3,
+  "case_id": "SYN-02",
+  "arm": "B",
+  "prompt_sha256": "cb45f9573fd9fe0c1ef2890d330901eeddc76579785e3871526bf0a551c1e5a3",
+  "time": "2026-12-11T16:51:44.067879+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_084ffb6ffe198826016b1c2a286cbc87d2a40216d4c1c83cd1",
+  "request_id": "req_72f98d05a1e44a2c90cfe23ac797ef4a",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:51:54 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "2398",
+    "x-request-id": "req_72f98d05a1e44a2c90cfe23ac797ef4a"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-03",
+  "arm": "A",
+  "sequence": 5,
+  "prompt_sha256": "5c8bdb4456de5b867ea33c50d461f88bc7172b650f8f38c6708889365f3d2dcf",
+  "reply": "### BS01 — Exact displayed balance-sheet equation\n- Chosen totals (same scope/units): **Total assets = 1001** (A07).\n- **Total liabilities + total equity**: Total liabilities **600** (L05) + total equity **400** (E06) = **1000**.\n- Residual: **A − (L+E) = 1001 − 1000 = 1** (EUR thousands).\n- Since **1001 ≠ 1000** exactly, the equation fails. **VIOLATED**.\n\n### BS02 — Structural category-label presence\nCheck structural labels for both assets and liabilities:\n- Assets: **Current assets** present (A01–A03), **Non-current assets** present (A04–A06).\n- Liabilities: **Current liabilities** present (L01–L02), **Non-current liabilities** present (L03–L04).\nAll four categories are established in the displayed statement. **PASS**.\n\n### BS03 — Cash terminology\n- Cash is labeled **“Cash and cash equivalents”** (A01).\n- No other cash/restricted cash positions exist (per schedule). **PASS**.\n\n### BS04 — Retained earnings terminology\n- Accumulated profits are labeled **“Retained earnings”** (E02).\n- No alternative accumulated profit/loss label is present (per schedule). **PASS**.\n\n### BS05 — Treasury stock placement\n- No issuer’s own shares/treasury stock are shown anywhere in the consolidated statement (per schedule).\n- Therefore there is no identified treasury stock misplacement to violate the rule. **NOT_APPLICABLE**.\n\nFINAL: VIOLATED BS01",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2754,
+    "output_tokens": 353,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 2609
+  },
+  "failure_retry_events": []
+}

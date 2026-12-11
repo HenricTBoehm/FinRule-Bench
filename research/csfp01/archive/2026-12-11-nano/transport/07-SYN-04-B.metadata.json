@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_06b5ce8713d01c29016b1c2a304a4c87d2ab76b5f0331153a7",
+  "request_id": "req_6a412d75ffee4f78a8bfb3cb54b4dfe9",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:52:05 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "4820",
+    "x-request-id": "req_6a412d75ffee4f78a8bfb3cb54b4dfe9"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-04",
+  "arm": "B",
+  "sequence": 7,
+  "prompt_sha256": "d0f609610d93ba5e4fd934928eada4f6182be02d7fac0d8183f5309efde9f987",
+  "reply": "## BS01 — Exact displayed balance-sheet equation\n**TABLE EVIDENCE**\n- Total assets (A07): **Total assets = 1000**\n- Total liabilities (L05): **Total liabilities = 600**\n- Total equity (E06): **Total equity = 400**\n- Total liabilities and equity (T01): **Total liabilities and equity = 1000**\n- Units/scope: “All amounts are exact in EUR thousands, on one consolidated basis.”\n\n**INFERENCE**\n- Compute L+E using the displayed aggregates: **L05 + E06 = 600 + 400 = 1000**\n- Compare to displayed A07: **A07 = 1000**\n- Exact equality holds with no rounding tolerance.\n\n**RULE ASSESSMENT**\n- **APPLICABLE / PASS** (1000 equals 600 + 400 exactly)\n\n---\n\n## BS02 — Structural category-label presence (current/non-current for both assets and liabilities)\n**TABLE EVIDENCE**\n- Assets:\n  - “Current assets” section present (A01–A03)\n  - “Non-current assets” section present (A04–A06)\n- Liabilities:\n  - “Current liabilities” section present (L01–L02)\n  - “Non-current liabilities” section present (L03–L05)\n- Each of the four required structural categories is explicitly labeled in the table’s Section column.\n\n**INFERENCE**\n- The rule requires only structural presence of the four category labels, not correct classification of individual accounts.\n\n**RULE ASSESSMENT**\n- **APPLICABLE / PASS** (all four categories are established)\n\n---\n\n## BS03 — Cash terminology\n**TABLE EVIDENCE**\n- Cash line item (A01): **“Cash and cash equivalents” = 120**\n- Attached schedule: A01 is the only cash position; it is unrestricted demand deposits and currency on hand; no other cash/restricted cash exists.\n\n**INFERENCE**\n- “Cash and cash equivalents” is an accepted base glossary term (case/whitespace normalized).\n- No other cash-like positions are present that could be mislabeled.\n\n**RULE ASSESSMENT**\n- **APPLICABLE / PASS**\n\n---\n\n## BS04 — Retained earnings terminology\n**TABLE EVIDENCE**\n- Equity line item (E02): **“Retained earnings” = 150**\n- Attached schedule: E02 is the only accumulated profit/loss position; it is cumulative undistributed net profits; contains no contributed capital or statutory reserve.\n\n**INFERENCE**\n- “Retained earnings” is an accepted base glossary term.\n- No alternative reserve/capital surplus/profit reserve labels appear that would create ambiguity.\n\n**RULE ASSESSMENT**\n- **APPLICABLE / PASS**\n\n---\n\n## BS05 — Treasury stock placement\n**TABLE EVIDENCE**\n- Attached schedule: “At the reporting date the entity held no issued shares of its own anywhere in the consolidated statement.”\n- No treasury stock/treasury shares line appears in Assets or Equity in the provided table.\n\n**INFERENCE**\n- Since no issuer’s own shares are present anywhere, there is no misplaced treasury stock to violate the rule.\n\n**RULE ASSESSMENT**\n- **NOT_APPLICABLE / NOT_ASSESSED** (justified table-scoped absence)\n\n---\n\nFINAL: NONE",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2758,
+    "output_tokens": 685,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 5027
+  },
+  "failure_retry_events": []
+}

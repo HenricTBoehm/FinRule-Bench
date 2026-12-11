@@ -1,0 +1,103 @@
+{
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1797007926,
+  "created_at": 1797007925,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_0ba6833db11e610d016b1c2a35487887d2a31fc2454dfe1e36",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 1536,
+  "max_tool_calls": null,
+  "model": "gpt-5.4-nano-2026-03-17",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "BS01 (Exact balance-sheet equation): PASS — Total assets (1000) equals total liabilities plus total equity (600 + 400 = 1000), exact in EUR thousands.  \nBS02 (Current/non-current labels present for both assets and liabilities): PASS — Current assets/non-current assets are labeled; current liabilities/non-current liabilities are labeled.  \nBS03 (Cash terminology): PASS — Cash is labeled “Cash and cash equivalents” (and it is the only cash position).  \nBS04 (Retained earnings terminology): PASS — Accumulated profits are labeled “Retained earnings” (only accumulated profit/loss position).  \nBS05 (Treasury stock placement): PASS — No treasury stock/issuer’s own shares are shown anywhere; therefore no misplaced treasury stock exists.\n\nFINAL: NONE",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_0ba6833db11e610d016b1c2a35819887d2957f80924ba70ae6",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "current_turn",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 0.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 2733,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1792
+    },
+    "output_tokens": 164,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 2897
+  },
+  "user": null,
+  "metadata": {}
+}

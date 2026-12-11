@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_0cbe76964f6923e0016b1c2a1b8b5887d2ab74b6f03c595abc",
+  "request_id": "req_98762a8a3b5e4f8ba33c9a01b9e2c6eb",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:51:43 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "4460",
+    "x-request-id": "req_98762a8a3b5e4f8ba33c9a01b9e2c6eb"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-01",
+  "arm": "B",
+  "sequence": 2,
+  "prompt_sha256": "ffb1bd1268bb9fb385e619a1632fb9955c1c323bdc4b3e263f6dc2fdad3932f0",
+  "reply": "## BS01 — Exact displayed balance-sheet equation\n### TABLE EVIDENCE\n- Units/scope: “All amounts are exact in EUR thousands, on one consolidated basis.”\n- Total assets: **A07 Total assets = 1000**\n- Total liabilities: **L05 Total liabilities = 600**\n- Total equity: **E06 Total equity = 400**\n- Also shown: **T01 Total liabilities and equity = 1000**\n### INFERENCE\n- Check exact equality using displayed aggregates:  \n  - L + E = 600 + 400 = **1000**\n  - A = **1000**\n- No alternative aggregate is required because “Total assets” and “Total liabilities” + “Total equity” are explicitly displayed for the same consolidated basis and period.\n### RULE ASSESSMENT\n- **PASS** (exact equality holds: A07 = L05 + E06 = 1000)\n\n---\n\n## BS02 — Structural category-label presence (current/non-current for assets and liabilities)\n### TABLE EVIDENCE\n- Assets:\n  - “Current assets” section present: **A01–A03**\n  - “Non-current assets” section present: **A04–A06**\n- Liabilities:\n  - “Current liabilities” section present: **L01–L02**\n  - “Non-current liabilities” section present: **L03–L04**\n- Totals:\n  - “Total assets” (**A07**) and “Total liabilities” (**L05**) are present, but category presence is established by the explicit section labels above.\n### INFERENCE\n- The four required structural categories are explicitly labeled and have nonempty content.\n### RULE ASSESSMENT\n- **PASS** (current/non-current labels present for both assets and liabilities)\n\n---\n\n## BS03 — Cash terminology\n### TABLE EVIDENCE\n- Cash-labeled line item: **A01 “Cash and cash equivalents” = 120**\n- No other cash/cash-equivalent/restricted cash lines are shown.\n- Attached schedule confirms A01 is the only cash position and contains unrestricted demand deposits and currency on hand.\n### INFERENCE\n- The displayed label **exactly matches** an accepted base glossary term: “Cash and cash equivalents”.\n- No conflicting cash terminology appears elsewhere.\n### RULE ASSESSMENT\n- **PASS**\n\n---\n\n## BS04 — Retained earnings terminology\n### TABLE EVIDENCE\n- Equity line item: **E02 “Retained earnings” = 150**\n- No other accumulated profits/losses line is shown.\n- Attached schedule states E02 is the only accumulated profit/loss position and contains cumulative undistributed net profits (150), with no statutory/capital reserve component.\n### INFERENCE\n- The displayed label “Retained earnings” matches an accepted base glossary term.\n### RULE ASSESSMENT\n- **PASS**\n\n---\n\n## BS05 — Treasury stock placement\n### TABLE EVIDENCE\n- Equity section includes: **E01 Share capital**, **E02 Retained earnings**, **E06 Total equity**.\n- No line labeled as treasury stock/shares appears in Assets or Equity.\n- Attached schedule: “At the reporting date the entity held no issued shares of its own anywhere in the consolidated statement.”\n### INFERENCE\n- There is no identified issuer’s own shares/tresury stock position to be misplaced.\n### RULE ASSESSMENT\n- **NOT_APPLICABLE** (table-scoped absence of treasury stock/own shares is justified)\n\n---\n\nFINAL: NONE",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2779,
+    "output_tokens": 725,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 5876
+  },
+  "failure_retry_events": []
+}

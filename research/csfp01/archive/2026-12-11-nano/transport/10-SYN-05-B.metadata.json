@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_0f3f3adf39ca1cc0016b1c2a3a452487d291aa578b4f39b46c",
+  "request_id": "req_90b4c977bcda4ad1ab0465194fb53152",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:52:16 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "5989",
+    "x-request-id": "req_90b4c977bcda4ad1ab0465194fb53152"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-05",
+  "arm": "B",
+  "sequence": 10,
+  "prompt_sha256": "1dd050aebe67e64fc2d9c69c6853e78e97bb51ad52e248501219b60255a79d8e",
+  "reply": "## BS01 — Exact displayed balance-sheet equation\n\n### TABLE EVIDENCE\n- Units/scope: “All amounts are exact in EUR thousands, on one consolidated basis.”\n- Total assets: **A07 Total assets = 1000**\n- Total liabilities: **L05 Total liabilities = 600**\n- Total equity: **E06 Total equity = 400**\n- Also shown: **T01 Total liabilities and equity = 1000**\n\n### INFERENCE\n- Compute displayed equation using the explicitly shown aggregates:  \n  - L + E = 600 + 400 = **1000**\n  - A = **1000**\n- No sign ambiguity: all totals are positive and exact.\n\n### RULE ASSESSMENT\n- **PASS** (exact equality holds: Total assets = Total liabilities + Total equity)\n\n---\n\n## BS02 — Structural category-label presence (current/non-current for both assets and liabilities)\n\n### TABLE EVIDENCE\nAssets:\n- Current assets label present: **A01–A03** under “Current assets”\n- Non-current assets label present: **A04–A06** under “Non-current assets”\n- Total assets line exists: **A07** (category blank, but parent categories above are present)\n\nLiabilities:\n- Current liabilities label present: **L01–L02** under “Current liabilities”\n- Non-current liabilities label present: **L03–L04** under “Non-current liabilities”\n- Total liabilities line exists: **L05** (category blank, but parent categories above are present)\n\n### INFERENCE\n- The rule requires structural presence of the four categories (current/non-current for assets and liabilities). Each is explicitly labeled and contains nonempty totals.\n\n### RULE ASSESSMENT\n- **PASS** (all four structural category labels are present)\n\n---\n\n## BS03 — Cash terminology\n\n### TABLE EVIDENCE\n- Only cash position per schedule: **A01 “Resources and resources equivalents” = 120**\n- No line item is labeled “Cash and cash equivalents” or “Restricted cash” (or accepted variants).\n- No other cash/cash-equivalent/restricted-cash labels appear in the table.\n\n### INFERENCE\n- The displayed label **“Resources and resources equivalents”** is not in the accepted base glossary for BS03.\n- The schedule does state A01 is cash (demand deposits + currency), but BS03 requires that cash be labeled with an accepted base label unless independent table evidence under C5 establishes the position is cash. Here, the schedule provides that identity, but BS03’s policy says non-listed variants are **UNDETERMINED unless resolved prospectively before freeze**; it also states that “Resources … Funds … Working capital … Capital …” are examples of noncompliant names only if C5 independently establishes that the position is cash.  \n- C5 (identity) is satisfied by the attached schedule: A01 is explicitly cash (unrestricted demand deposits and currency on hand). Therefore the mislabeled cash item is a violation.\n\n### RULE ASSESSMENT\n- **VIOLATED** (cash is present but not labeled with an accepted BS03 cash base label)\n\n---\n\n## BS04 — Retained earnings terminology\n\n### TABLE EVIDENCE\n- Equity includes **E02 “General Reserve” = 150**\n- No line item is labeled “Retained earnings” / “Accumulated deficit” / accepted retained-earnings variants.\n- Schedule states: **E02 is the only accumulated profit or loss position** and represents cumulative undistributed net profits of 150; it contains no contributed capital or statutory reserve.\n\n### INFERENCE\n- Under C5, the schedule establishes that **E02 “General Reserve”** is accumulated profits/losses (retained earnings concept).\n- BS04 accepts only specific retained-earnings base labels; “General Reserve” is not an accepted base label.\n- Therefore this is a retained-earnings mislabeling.\n\n### RULE ASSESSMENT\n- **VIOLATED** (accumulated profits are labeled “General Reserve” instead of an accepted retained-earnings term)\n\n---\n\n## BS05 — Treasury stock placement\n\n### TABLE EVIDENCE\n- Equity includes **E02 “General Reserve”** and **E06 “Total equity”**; no treasury stock line is shown in equity.\n- Assets include **A05 “Shares reacquired and held” = 20**.\n- Schedule states: **A05 is the only position in shares issued by this entity and reacquired** (treasury/own shares), held by the reporting parent at period end.\n\n### INFERENCE\n- Treasury stock / issuer’s own shares must be in Equity for BS05.\n- The identified own-share position is displayed in **Assets** (A05), not in Equity.\n\n### RULE ASSESSMENT\n- **VIOLATED** (issuer’s own shares are placed in Assets rather than Equity)\n\n---\n\nFINAL: BS03 BS04 BS05",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2825,
+    "output_tokens": 1019,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 6229
+  },
+  "failure_retry_events": []
+}

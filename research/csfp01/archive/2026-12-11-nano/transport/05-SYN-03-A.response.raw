@@ -1,0 +1,103 @@
+{
+  "access_programs": null,
+  "background": false,
+  "billing": {
+    "payer": "developer"
+  },
+  "completed_at": 1797007914,
+  "created_at": 1797007912,
+  "error": null,
+  "frequency_penalty": 0.0,
+  "id": "resp_084ffb6ffe198826016b1c2a286cbc87d2a40216d4c1c83cd1",
+  "image": {
+    "context_compression": "disabled"
+  },
+  "incomplete_details": null,
+  "input_transformations": [],
+  "instructions": null,
+  "max_output_tokens": 1536,
+  "max_tool_calls": null,
+  "model": "gpt-5.4-nano-2026-03-17",
+  "moderation": null,
+  "object": "response",
+  "output": [
+    {
+      "content": [
+        {
+          "annotations": [],
+          "logprobs": [],
+          "text": "### BS01 — Exact displayed balance-sheet equation\n- Chosen totals (same scope/units): **Total assets = 1001** (A07).\n- **Total liabilities + total equity**: Total liabilities **600** (L05) + total equity **400** (E06) = **1000**.\n- Residual: **A − (L+E) = 1001 − 1000 = 1** (EUR thousands).\n- Since **1001 ≠ 1000** exactly, the equation fails. **VIOLATED**.\n\n### BS02 — Structural category-label presence\nCheck structural labels for both assets and liabilities:\n- Assets: **Current assets** present (A01–A03), **Non-current assets** present (A04–A06).\n- Liabilities: **Current liabilities** present (L01–L02), **Non-current liabilities** present (L03–L04).\nAll four categories are established in the displayed statement. **PASS**.\n\n### BS03 — Cash terminology\n- Cash is labeled **“Cash and cash equivalents”** (A01).\n- No other cash/restricted cash positions exist (per schedule). **PASS**.\n\n### BS04 — Retained earnings terminology\n- Accumulated profits are labeled **“Retained earnings”** (E02).\n- No alternative accumulated profit/loss label is present (per schedule). **PASS**.\n\n### BS05 — Treasury stock placement\n- No issuer’s own shares/treasury stock are shown anywhere in the consolidated statement (per schedule).\n- Therefore there is no identified treasury stock misplacement to violate the rule. **NOT_APPLICABLE**.\n\nFINAL: VIOLATED BS01",
+          "type": "output_text"
+        }
+      ],
+      "id": "msg_084ffb6ffe198826016b1c2a28a68087d2a676cac595f258e0",
+      "phase": "final_answer",
+      "role": "assistant",
+      "status": "completed",
+      "type": "message"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "presence_penalty": 0.0,
+  "previous_response_id": null,
+  "prompt_cache_key": null,
+  "prompt_cache_retention": "24h",
+  "reasoning": {
+    "context": "current_turn",
+    "effort": "none",
+    "mode": "standard",
+    "summary": null
+  },
+  "safety_identifier": null,
+  "service_tier": "default",
+  "status": "completed",
+  "store": false,
+  "temperature": 0.0,
+  "text": {
+    "format": {
+      "type": "text"
+    },
+    "verbosity": "medium"
+  },
+  "tool_choice": "auto",
+  "tool_usage": {
+    "image_gen": {
+      "input_tokens": 0,
+      "input_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "output_tokens": 0,
+      "output_tokens_details": {
+        "image_tokens": 0,
+        "text_tokens": 0
+      },
+      "total_tokens": 0
+    },
+    "web_search": {
+      "num_requests": 0
+    }
+  },
+  "tools": [],
+  "top_logprobs": 0,
+  "top_p": 0.98,
+  "truncation": "disabled",
+  "usage": {
+    "input_tokens": 2754,
+    "input_tokens_details": {
+      "cache_write_tokens": 0,
+      "cache_write_tokens_details": {
+        "ttl_12h_tokens": 0,
+        "ttl_30m_tokens": 0
+      },
+      "cached_tokens": 1792
+    },
+    "output_tokens": 353,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "total_tokens": 3107
+  },
+  "user": null,
+  "metadata": {}
+}

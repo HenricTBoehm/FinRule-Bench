@@ -1,0 +1,8 @@
+{
+  "scorer": "research.csfp01.prepare --score",
+  "input": "transport/replies.json",
+  "reference_output": "transport/csfp01-results.json",
+  "reproduced_output": "reproduced-results.json",
+  "comparison": "byte-identical",
+  "model_calls": 0
+}

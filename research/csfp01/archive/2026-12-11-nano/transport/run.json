@@ -1,0 +1,21 @@
+{
+  "commit": "f158a8e7e5a6e641787163cede37b4951b752d22",
+  "config": {
+    "provider": "OpenAI Responses API",
+    "model_id": "gpt-5.4-nano-2026-03-17",
+    "version": "2026-03-17",
+    "max_output_tokens": 1536,
+    "sampling": {
+      "temperature": 0,
+      "reasoning_effort": "none"
+    },
+    "tool_access": [],
+    "timeout_ms": 60000,
+    "retries": 0,
+    "store": false
+  },
+  "created_at": "2026-12-11T16:51:33.611663+00:00",
+  "order": "ABBAABBAAB",
+  "planned": 10,
+  "model_metadata": "confirmed"
+}

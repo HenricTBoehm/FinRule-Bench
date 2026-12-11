@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_0ba6833db11e610d016b1c2a35487887d2a31fc2454dfe1e36",
+  "request_id": "req_6e06e8075d5c43c59f0445d7e80932c0",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:52:06 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "1191",
+    "x-request-id": "req_6e06e8075d5c43c59f0445d7e80932c0"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-04",
+  "arm": "A",
+  "sequence": 8,
+  "prompt_sha256": "8bf761cc9182e81187cd989395eaa55200a017fae5ab1952b1652759bc923dbd",
+  "reply": "BS01 (Exact balance-sheet equation): PASS — Total assets (1000) equals total liabilities plus total equity (600 + 400 = 1000), exact in EUR thousands.  \nBS02 (Current/non-current labels present for both assets and liabilities): PASS — Current assets/non-current assets are labeled; current liabilities/non-current liabilities are labeled.  \nBS03 (Cash terminology): PASS — Cash is labeled “Cash and cash equivalents” (and it is the only cash position).  \nBS04 (Retained earnings terminology): PASS — Accumulated profits are labeled “Retained earnings” (only accumulated profit/loss position).  \nBS05 (Treasury stock placement): PASS — No treasury stock/issuer’s own shares are shown anywhere; therefore no misplaced treasury stock exists.\n\nFINAL: NONE",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2733,
+    "output_tokens": 164,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 1368
+  },
+  "failure_retry_events": []
+}

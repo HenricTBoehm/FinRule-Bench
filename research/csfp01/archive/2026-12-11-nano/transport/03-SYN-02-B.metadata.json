@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_0764f10559d0c3bb016b1c2a20497887d2ac5d55dae6a7eaf9",
+  "request_id": "req_a885ca5e5568433d994630bb0ed3e11b",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:51:47 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "3689",
+    "x-request-id": "req_a885ca5e5568433d994630bb0ed3e11b"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-02",
+  "arm": "B",
+  "sequence": 3,
+  "prompt_sha256": "cb45f9573fd9fe0c1ef2890d330901eeddc76579785e3871526bf0a551c1e5a3",
+  "reply": "## BS01 — Exact displayed balance-sheet equation\n\n### TABLE EVIDENCE\n- Total assets (A07): **1000**\n- Total liabilities (L05): **1150**\n- Total equity (E06): **-150**\n- Total liabilities and equity (T01): **1000**\n- Displayed totals needed for BS01:\n  - **A = A07 = 1000**\n  - **L = L05 = 1150**\n  - **E = E06 = -150**\n\n### INFERENCE\n- Use the displayed aggregates exactly as shown (no reconstruction).\n- Check whether **A07 equals L05 + E06**:\n  - L05 + E06 = 1150 + (-150) = **1000**\n\n### RULE ASSESSMENT\n- **BS01 PASS** (exact equality holds: 1000 = 1150 + (-150)).\n\n---\n\n## BS02 — Structural category-label presence (current/non-current for both assets and liabilities)\n\n### TABLE EVIDENCE\nAssets:\n- Current assets section label present: **“Current assets”** (A01–A03)\n- Non-current assets section label present: **“Non-current assets”** (A04–A06)\n\nLiabilities:\n- Current liabilities section label present: **“Current liabilities”** (L01–L02)\n- Non-current liabilities section label present: **“Non-current liabilities”** (L03–L04)\n\n### INFERENCE\n- All four required structural categories are explicitly labeled in the table.\n\n### RULE ASSESSMENT\n- **BS02 PASS**.\n\n---\n\n## BS03 — Cash terminology\n\n### TABLE EVIDENCE\n- Cash position A01 is labeled **“Cash and cash equivalents”** with amount 120.\n- Attached schedule states A01 is the only cash position and there is no restricted cash.\n\n### INFERENCE\n- The label matches an accepted base glossary term for BS03.\n\n### RULE ASSESSMENT\n- **BS03 PASS**.\n\n---\n\n## BS04 — Retained earnings terminology\n\n### TABLE EVIDENCE\n- E02 is labeled **“Accumulated deficit”** with amount **-225**.\n- Attached schedule confirms E02 is the only accumulated profit/loss position and represents cumulative undistributed net losses.\n\n### INFERENCE\n- “Accumulated deficit” is an accepted base glossary term for BS04.\n\n### RULE ASSESSMENT\n- **BS04 PASS**.\n\n---\n\n## BS05 — Treasury stock placement\n\n### TABLE EVIDENCE\n- E03 is labeled **“Treasury stock”** with amount **-50** and is located in **Equity** (Parent interests).\n- Attached schedule: E03 is the only position covering issuer shares reacquired, recorded at cost 50.\n\n### INFERENCE\n- Treasury stock (issuer’s own shares) is placed in the Equity section.\n\n### RULE ASSESSMENT\n- **BS05 PASS**.\n\n---\n\nFINAL: NONE",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2888,
+    "output_tokens": 614,
+    "reasoning_tokens": 0,
+    "cached_tokens": 1792,
+    "latency_ms": 3975
+  },
+  "failure_retry_events": []
+}

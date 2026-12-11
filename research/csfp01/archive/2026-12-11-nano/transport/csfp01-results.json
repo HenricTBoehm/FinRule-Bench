@@ -1,0 +1,519 @@
+{
+  "by_arm": {
+    "A": {
+      "abstain": 1,
+      "answered": 3,
+      "answered_exact": 0.6666666666666666,
+      "answered_micro_f1": 0.0,
+      "cached_tokens_mean": 1433.6,
+      "cached_tokens_observed": 5,
+      "cached_tokens_sum": 7168,
+      "coverage": 0.6,
+      "input_tokens_mean": 2780.8,
+      "input_tokens_observed": 5,
+      "input_tokens_sum": 13904,
+      "invalid_output": 1,
+      "latency_ms_mean": 3225.4,
+      "latency_ms_observed": 5,
+      "latency_ms_sum": 16127,
+      "missing_response": 0,
+      "output_tokens_mean": 344,
+      "output_tokens_observed": 5,
+      "output_tokens_sum": 1720,
+      "overall_exact": 0.4,
+      "planned": 5,
+      "reasoning_tokens_mean": 0,
+      "reasoning_tokens_observed": 5,
+      "reasoning_tokens_sum": 0
+    },
+    "B": {
+      "abstain": 0,
+      "answered": 5,
+      "answered_exact": 0.8,
+      "answered_micro_f1": 0.8888888888888888,
+      "cached_tokens_mean": 1792,
+      "cached_tokens_observed": 5,
+      "cached_tokens_sum": 8960,
+      "coverage": 1.0,
+      "input_tokens_mean": 2805.8,
+      "input_tokens_observed": 5,
+      "input_tokens_sum": 14029,
+      "invalid_output": 0,
+      "latency_ms_mean": 5258,
+      "latency_ms_observed": 5,
+      "latency_ms_sum": 26290,
+      "missing_response": 0,
+      "output_tokens_mean": 768.8,
+      "output_tokens_observed": 5,
+      "output_tokens_sum": 3844,
+      "overall_exact": 0.8,
+      "planned": 5,
+      "reasoning_tokens_mean": 0,
+      "reasoning_tokens_observed": 5,
+      "reasoning_tokens_sum": 0
+    }
+  },
+  "paired": {
+    "both_correct": 2,
+    "neither_correct": 1,
+    "only_A_correct": 0,
+    "only_B_correct": 2
+  },
+  "planned_calls": 10,
+  "planned_pairs": 5,
+  "records": [
+    {
+      "arm": "A",
+      "case_id": "SYN-01",
+      "exact": true,
+      "expected": [],
+      "fn": 0,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [],
+      "prompt_sha256": "a956456926c3e1875614b72a046d49845592ce9732b79e17202b01cd57187048",
+      "sequence": 1,
+      "status": "ANSWERED",
+      "table_sha256": "ffe9cc783de4dd87f5f531f0a8f04fb36d64bda69ef4e76d8b5c3e8d3d6b63c0",
+      "tp": 0,
+      "usage": {
+        "cached_tokens": 0,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2754,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 4534,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 342,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "B",
+      "case_id": "SYN-01",
+      "exact": true,
+      "expected": [],
+      "fn": 0,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [],
+      "prompt_sha256": "ffb1bd1268bb9fb385e619a1632fb9955c1c323bdc4b3e263f6dc2fdad3932f0",
+      "sequence": 2,
+      "status": "ANSWERED",
+      "table_sha256": "ffe9cc783de4dd87f5f531f0a8f04fb36d64bda69ef4e76d8b5c3e8d3d6b63c0",
+      "tp": 0,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2779,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 5876,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 725,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "B",
+      "case_id": "SYN-02",
+      "exact": true,
+      "expected": [],
+      "fn": 0,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [],
+      "prompt_sha256": "cb45f9573fd9fe0c1ef2890d330901eeddc76579785e3871526bf0a551c1e5a3",
+      "sequence": 3,
+      "status": "ANSWERED",
+      "table_sha256": "16cc7ebc1dcaff71020f195d53263fba7f0e44a4ee007da512b3e7f03a343bec",
+      "tp": 0,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2888,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 3975,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 614,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "A",
+      "case_id": "SYN-02",
+      "exact": true,
+      "expected": [],
+      "fn": 0,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [],
+      "prompt_sha256": "8fd232df29e6a6345e2b72f8ca1f11456f37ed442cfae2a900654eadc65212da",
+      "sequence": 4,
+      "status": "ANSWERED",
+      "table_sha256": "16cc7ebc1dcaff71020f195d53263fba7f0e44a4ee007da512b3e7f03a343bec",
+      "tp": 0,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2863,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 4146,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 386,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "A",
+      "case_id": "SYN-03",
+      "exact": false,
+      "expected": [
+        "BS01"
+      ],
+      "fn": null,
+      "fp": null,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": null,
+      "prompt_sha256": "5c8bdb4456de5b867ea33c50d461f88bc7172b650f8f38c6708889365f3d2dcf",
+      "sequence": 5,
+      "status": "INVALID_OUTPUT",
+      "table_sha256": "4808d3e5985c0d1817bc1c830fbb5b01abaca8020a6f7bc9391c46f232021aeb",
+      "tp": null,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2754,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 2609,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 353,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "B",
+      "case_id": "SYN-03",
+      "exact": true,
+      "expected": [
+        "BS01"
+      ],
+      "fn": 0,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [
+        "BS01"
+      ],
+      "prompt_sha256": "1e0addcb4ae444ed6954942da9a5deefb3df182a517af5ad6cb3dea6c625fac2",
+      "sequence": 6,
+      "status": "ANSWERED",
+      "table_sha256": "4808d3e5985c0d1817bc1c830fbb5b01abaca8020a6f7bc9391c46f232021aeb",
+      "tp": 1,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2779,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 5183,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 801,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "B",
+      "case_id": "SYN-04",
+      "exact": false,
+      "expected": [
+        "BS02"
+      ],
+      "fn": 1,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [],
+      "prompt_sha256": "d0f609610d93ba5e4fd934928eada4f6182be02d7fac0d8183f5309efde9f987",
+      "sequence": 7,
+      "status": "ANSWERED",
+      "table_sha256": "b2039117c52d88734026ade2da66dbd74283ff03219901418e4504d983f22a4a",
+      "tp": 0,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2758,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 5027,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 685,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "A",
+      "case_id": "SYN-04",
+      "exact": false,
+      "expected": [
+        "BS02"
+      ],
+      "fn": 1,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [],
+      "prompt_sha256": "8bf761cc9182e81187cd989395eaa55200a017fae5ab1952b1652759bc923dbd",
+      "sequence": 8,
+      "status": "ANSWERED",
+      "table_sha256": "b2039117c52d88734026ade2da66dbd74283ff03219901418e4504d983f22a4a",
+      "tp": 0,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2733,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 1368,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 164,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "A",
+      "case_id": "SYN-05",
+      "exact": false,
+      "expected": [
+        "BS03",
+        "BS04",
+        "BS05"
+      ],
+      "fn": null,
+      "fp": null,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": null,
+      "prompt_sha256": "cd6674f0357358345cbd66e875edf21abd3cfadf67c5198633f6ba3b96e0aff3",
+      "sequence": 9,
+      "status": "ABSTAIN",
+      "table_sha256": "6325ad32be59d05b3cfb43f66bfb86b80c5dc76207efedd92ecf1643aebdde4f",
+      "tp": null,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2800,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 3470,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 475,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    },
+    {
+      "arm": "B",
+      "case_id": "SYN-05",
+      "exact": true,
+      "expected": [
+        "BS03",
+        "BS04",
+        "BS05"
+      ],
+      "fn": 0,
+      "fp": 0,
+      "missing_record": false,
+      "model": {
+        "max_output_tokens": 1536,
+        "model_id": "gpt-5.4-nano-2026-03-17",
+        "provider": "OpenAI Responses API",
+        "retries": 0,
+        "sampling": {
+          "reasoning_effort": "none",
+          "temperature": 0
+        },
+        "store": false,
+        "timeout_ms": 60000,
+        "tool_access": [],
+        "version": "2026-03-17"
+      },
+      "predicted": [
+        "BS03",
+        "BS04",
+        "BS05"
+      ],
+      "prompt_sha256": "1dd050aebe67e64fc2d9c69c6853e78e97bb51ad52e248501219b60255a79d8e",
+      "sequence": 10,
+      "status": "ANSWERED",
+      "table_sha256": "6325ad32be59d05b3cfb43f66bfb86b80c5dc76207efedd92ecf1643aebdde4f",
+      "tp": 3,
+      "usage": {
+        "cached_tokens": 1792,
+        "cached_tokens_missing_reason": null,
+        "failure_retry_events": [],
+        "input_tokens": 2825,
+        "input_tokens_missing_reason": null,
+        "latency_ms": 6229,
+        "latency_ms_missing_reason": null,
+        "output_tokens": 1019,
+        "output_tokens_missing_reason": null,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing_reason": null,
+        "request_status": "completed"
+      }
+    }
+  ],
+  "run_id": "CSFP-01"
+}

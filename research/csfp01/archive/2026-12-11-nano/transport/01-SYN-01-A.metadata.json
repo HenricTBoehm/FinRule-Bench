@@ -1,0 +1,30 @@
+{
+  "actual_model": "gpt-5.4-nano-2026-03-17",
+  "provider_status": "completed",
+  "response_id": "resp_04a3b0e18161257a016b1c2a176df087d29d4f59afb4e04c1b",
+  "request_id": "req_0902dbcfdd58475eb77f79bf9dc27f49",
+  "http_status": 200,
+  "transport_error": null,
+  "response_headers": {
+    "Date": "Fri, 11 Dec 2026 16:51:38 GMT",
+    "Content-Type": "application/json",
+    "openai-processing-ms": "2717",
+    "x-request-id": "req_0902dbcfdd58475eb77f79bf9dc27f49"
+  },
+  "incomplete_details": null,
+  "provider_error": null,
+  "case_id": "SYN-01",
+  "arm": "A",
+  "sequence": 1,
+  "prompt_sha256": "a956456926c3e1875614b72a046d49845592ce9732b79e17202b01cd57187048",
+  "reply": "### BS01 — Exact displayed balance-sheet equation\n- Chosen totals (EUR thousands, consolidated): **Total assets (A07) = 1000**; **Total liabilities (L05) = 600**; **Total equity (E06) = 400**.\n- Check: **L05 + E06 = 600 + 400 = 1000**, which equals **A07 = 1000** exactly.\n- **Result: PASS**.\n\n### BS02 — Structural category-label presence\n- Current/non-current labels present for both sides:\n  - Assets: **Current assets** (A01–A03) and **Non-current assets** (A04–A06) are explicitly labeled.\n  - Liabilities: **Current liabilities** (L01–L02) and **Non-current liabilities** (L03–L04) are explicitly labeled.\n- **Result: PASS**.\n\n### BS03 — Cash terminology\n- Cash position is labeled **“Cash and cash equivalents”** (A01).\n- No other cash/restricted cash positions exist (per schedule).\n- **Result: PASS**.\n\n### BS04 — Retained earnings terminology\n- Accumulated profits are labeled **“Retained earnings”** (E02).\n- Schedule confirms E02 is the only accumulated profit/loss position and is not a reserve/capital surplus type.\n- **Result: PASS**.\n\n### BS05 — Treasury stock placement\n- Schedule states the entity held **no issued shares of its own anywhere**.\n- Therefore, there is no treasury stock/own-share position to be misplaced.\n- **Result: PASS**.\n\nFINAL: NONE",
+  "request_status": "completed",
+  "usage": {
+    "input_tokens": 2754,
+    "output_tokens": 342,
+    "reasoning_tokens": 0,
+    "cached_tokens": 0,
+    "latency_ms": 4534
+  },
+  "failure_retry_events": []
+}
