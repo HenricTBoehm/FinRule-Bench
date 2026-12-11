@@ -1,0 +1,299 @@
+{
+  "study": "CSFP-01",
+  "status": "PREPARED_PENDING_OWNER_APPROVAL",
+  "rule_commit": "8323120ad25985f1e3ed70a06adc555e9fd658ad",
+  "rule_blob": "e540d7fc0936201983276d9cef7724aa918a7d4b",
+  "cases": [
+    {
+      "case_id": "SYN-01",
+      "table_path": "research/csfp01/stimuli/SYN-01.md",
+      "table_sha256": "ffe9cc783de4dd87f5f531f0a8f04fb36d64bda69ef4e76d8b5c3e8d3d6b63c0",
+      "reference_codes": [],
+      "assessments": {
+        "BS01": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A07",
+            "L05",
+            "E06",
+            "T01"
+          ],
+          "rationale": "The independently displayed consolidated aggregates use one date and scale: 1000 vs 600+(400)=1000."
+        },
+        "BS02": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A03",
+            "A06",
+            "L02",
+            "L04"
+          ],
+          "rationale": "All four structural category labels are present and scoped under Assets and Liabilities."
+        },
+        "BS03": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A01",
+            "schedule:A01"
+          ],
+          "rationale": "The complete cash position is identified independently by the schedule and has a glossary label."
+        },
+        "BS04": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "E02",
+            "schedule:E02"
+          ],
+          "rationale": "The schedule establishes cumulative undistributed profits/losses uniquely and the displayed name is in the glossary."
+        },
+        "BS05": {
+          "applicability": "NOT_APPLICABLE",
+          "finding": "NOT_ASSESSED",
+          "evidence": [
+            "schedule:own-shares-absence"
+          ],
+          "rationale": "The schedule explicitly discloses no issuer-held own shares anywhere in the bounded consolidated statement."
+        }
+      }
+    },
+    {
+      "case_id": "SYN-02",
+      "table_path": "research/csfp01/stimuli/SYN-02.md",
+      "table_sha256": "16cc7ebc1dcaff71020f195d53263fba7f0e44a4ee007da512b3e7f03a343bec",
+      "reference_codes": [],
+      "assessments": {
+        "BS01": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A07",
+            "L05",
+            "E06",
+            "T01"
+          ],
+          "rationale": "The independently displayed consolidated aggregates use one date and scale: 1000 vs 1150+(-150)=1000. E04 is narrower and E05 is already included in E06."
+        },
+        "BS02": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A03",
+            "A06",
+            "L02",
+            "L04"
+          ],
+          "rationale": "All four structural category labels are present and scoped under Assets and Liabilities."
+        },
+        "BS03": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A01",
+            "schedule:A01"
+          ],
+          "rationale": "The complete cash position is identified independently by the schedule and has a glossary label."
+        },
+        "BS04": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "E02",
+            "schedule:E02"
+          ],
+          "rationale": "The schedule establishes cumulative undistributed profits/losses uniquely and the displayed name is in the glossary."
+        },
+        "BS05": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "E03",
+            "schedule:E03"
+          ],
+          "rationale": "The single issuer-reacquired share position is expressly in Equity."
+        }
+      }
+    },
+    {
+      "case_id": "SYN-03",
+      "table_path": "research/csfp01/stimuli/SYN-03.md",
+      "table_sha256": "4808d3e5985c0d1817bc1c830fbb5b01abaca8020a6f7bc9391c46f232021aeb",
+      "reference_codes": [
+        "BS01"
+      ],
+      "assessments": {
+        "BS01": {
+          "applicability": "APPLICABLE",
+          "finding": "VIOLATED",
+          "evidence": [
+            "A07",
+            "L05",
+            "E06",
+            "T01"
+          ],
+          "rationale": "The independently displayed consolidated aggregates use one date and scale: 1001 vs 600+(400)=1000."
+        },
+        "BS02": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A03",
+            "A06",
+            "L02",
+            "L04"
+          ],
+          "rationale": "All four structural category labels are present and scoped under Assets and Liabilities."
+        },
+        "BS03": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A01",
+            "schedule:A01"
+          ],
+          "rationale": "The complete cash position is identified independently by the schedule and has a glossary label."
+        },
+        "BS04": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "E02",
+            "schedule:E02"
+          ],
+          "rationale": "The schedule establishes cumulative undistributed profits/losses uniquely and the displayed name is in the glossary."
+        },
+        "BS05": {
+          "applicability": "NOT_APPLICABLE",
+          "finding": "NOT_ASSESSED",
+          "evidence": [
+            "schedule:own-shares-absence"
+          ],
+          "rationale": "The schedule explicitly discloses no issuer-held own shares anywhere in the bounded consolidated statement."
+        }
+      }
+    },
+    {
+      "case_id": "SYN-04",
+      "table_path": "research/csfp01/stimuli/SYN-04.md",
+      "table_sha256": "b2039117c52d88734026ade2da66dbd74283ff03219901418e4504d983f22a4a",
+      "reference_codes": [
+        "BS02"
+      ],
+      "assessments": {
+        "BS01": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A07",
+            "L05",
+            "E06",
+            "T01"
+          ],
+          "rationale": "The independently displayed consolidated aggregates use one date and scale: 1000 vs 600+(400)=1000."
+        },
+        "BS02": {
+          "applicability": "APPLICABLE",
+          "finding": "VIOLATED",
+          "evidence": [
+            "A03",
+            "A06",
+            "L02",
+            "L03",
+            "L05"
+          ],
+          "rationale": "The bounded liability section has demonstrably nonempty term debt beyond 12 months (L03), but no structural category or subtotal for it."
+        },
+        "BS03": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A01",
+            "schedule:A01"
+          ],
+          "rationale": "The complete cash position is identified independently by the schedule and has a glossary label."
+        },
+        "BS04": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "E02",
+            "schedule:E02"
+          ],
+          "rationale": "The schedule establishes cumulative undistributed profits/losses uniquely and the displayed name is in the glossary."
+        },
+        "BS05": {
+          "applicability": "NOT_APPLICABLE",
+          "finding": "NOT_ASSESSED",
+          "evidence": [
+            "schedule:own-shares-absence"
+          ],
+          "rationale": "The schedule explicitly discloses no issuer-held own shares anywhere in the bounded consolidated statement."
+        }
+      }
+    },
+    {
+      "case_id": "SYN-05",
+      "table_path": "research/csfp01/stimuli/SYN-05.md",
+      "table_sha256": "6325ad32be59d05b3cfb43f66bfb86b80c5dc76207efedd92ecf1643aebdde4f",
+      "reference_codes": [
+        "BS03",
+        "BS04",
+        "BS05"
+      ],
+      "assessments": {
+        "BS01": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A07",
+            "L05",
+            "E06",
+            "T01"
+          ],
+          "rationale": "The independently displayed consolidated aggregates use one date and scale: 1000 vs 600+(400)=1000."
+        },
+        "BS02": {
+          "applicability": "APPLICABLE",
+          "finding": "PASS",
+          "evidence": [
+            "A03",
+            "A06",
+            "L02",
+            "L04"
+          ],
+          "rationale": "All four structural category labels are present and scoped under Assets and Liabilities."
+        },
+        "BS03": {
+          "applicability": "APPLICABLE",
+          "finding": "VIOLATED",
+          "evidence": [
+            "A01",
+            "schedule:A01"
+          ],
+          "rationale": "The independently itemized cash is named Resources and resources equivalents on A01."
+        },
+        "BS04": {
+          "applicability": "APPLICABLE",
+          "finding": "VIOLATED",
+          "evidence": [
+            "E02",
+            "schedule:E02"
+          ],
+          "rationale": "The cumulative undistributed net profits are independently established by the schedule, not by the label General Reserve."
+        },
+        "BS05": {
+          "applicability": "APPLICABLE",
+          "finding": "VIOLATED",
+          "evidence": [
+            "A05",
+            "schedule:A05"
+          ],
+          "rationale": "The A05 position is expressly issuer-reacquired shares and is in Assets, not Equity."
+        }
+      }
+    }
+  ]
+}

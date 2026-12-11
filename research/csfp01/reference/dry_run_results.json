@@ -1,0 +1,15 @@
+{
+  "abstain_B": 1,
+  "invalid_A": 1,
+  "missing_B": 1,
+  "model_calls": 0,
+  "paired_simulated": {
+    "both_correct": 2,
+    "neither_correct": 1,
+    "only_A_correct": 1,
+    "only_B_correct": 1
+  },
+  "planned_calls": 10,
+  "planned_pairs": 5,
+  "synthetic": true
+}

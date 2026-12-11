@@ -1,0 +1,43 @@
+b7995f6782b361fa2bb11776f91d09aba58cd68f
+Python 3.12.16
+test_abstain (test_contract.ContractTests.test_abstain) ... ok
+test_hold (test_contract.ContractTests.test_hold) ... ok
+test_invalid (test_contract.ContractTests.test_invalid) ... ok
+test_metrics (test_contract.ContractTests.test_metrics) ... ok
+test_missing_pair (test_contract.ContractTests.test_missing_pair) ... ok
+test_reasoning_not_scored (test_contract.ContractTests.test_reasoning_not_scored) ... ok
+test_prepare_and_evaluate_ten_simulated_replies (test_go_path.GoPathTests.test_prepare_and_evaluate_ten_simulated_replies) ... ok
+test_bad_hash_and_timestamp (test_reference_validation.ReferenceValidationTests.test_bad_hash_and_timestamp) ... ok
+test_coverage_and_arithmetic (test_reference_validation.ReferenceValidationTests.test_coverage_and_arithmetic) ... ok
+test_duplicate_and_missing (test_reference_validation.ReferenceValidationTests.test_duplicate_and_missing) ... ok
+test_illegal_pair (test_reference_validation.ReferenceValidationTests.test_illegal_pair) ... ok
+test_legal_pairs (test_reference_validation.ReferenceValidationTests.test_legal_pairs) ... ok
+test_missing_evidence (test_reference_validation.ReferenceValidationTests.test_missing_evidence) ... ok
+test_valid (test_reference_validation.ReferenceValidationTests.test_valid) ... ok
+test_dry_gate_and_blob (test_run01.Run01Tests.test_dry_gate_and_blob) ... ok
+test_duplicate_replies_rejected (test_run01.Run01Tests.test_duplicate_replies_rejected) ... ok
+test_missing_and_invalid_distinct (test_run01.Run01Tests.test_missing_and_invalid_distinct) ... ok
+test_normalization_preserves_exposure_and_raw (test_run01.Run01Tests.test_normalization_preserves_exposure_and_raw) ... ok
+test_reference_scoped_hash_and_patterns (test_run01.Run01Tests.test_reference_scoped_hash_and_patterns) ... ok
+test_sequence_and_prompt_binding (test_run01.Run01Tests.test_sequence_and_prompt_binding) ... ok
+test_shared_contract_inputs_and_settings (test_run01.Run01Tests.test_shared_contract_inputs_and_settings) ... ok
+test_synthetic_ten_calls_and_paired (test_run01.Run01Tests.test_synthetic_ten_calls_and_paired) ... ok
+test_token_null_reason (test_run01.Run01Tests.test_token_null_reason) ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.006s
+
+OK
+test_absence_without_disclosure_fails (research.csfp01.test_prepare.SyntheticPilotTests.test_absence_without_disclosure_fails) ... ok
+test_disputed_label_without_identity_fails (research.csfp01.test_prepare.SyntheticPilotTests.test_disputed_label_without_identity_fails) ... ok
+test_exact_case_patterns (research.csfp01.test_prepare.SyntheticPilotTests.test_exact_case_patterns) ... ok
+test_paired_dry_run_and_gate (research.csfp01.test_prepare.SyntheticPilotTests.test_paired_dry_run_and_gate) ... ok
+test_same_material_and_order (research.csfp01.test_prepare.SyntheticPilotTests.test_same_material_and_order) ... ok
+test_structural_label_repairs_only_bs02 (research.csfp01.test_prepare.SyntheticPilotTests.test_structural_label_repairs_only_bs02) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.004s
+
+OK
+ValueError: HOLD: productive pilot has not passed separate release gates
+PASS: regenerated validation and dry-run results match. No model calls.

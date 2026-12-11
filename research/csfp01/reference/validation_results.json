@@ -1,0 +1,72 @@
+{
+  "cases": [
+    {
+      "A_minus_sum_L_E": "0",
+      "case_id": "SYN-01",
+      "determinate": true,
+      "memberships": {
+        "BS01": "PASS",
+        "BS02": "PASS",
+        "BS03": "PASS",
+        "BS04": "PASS",
+        "BS05": "NOT_ASSESSED"
+      },
+      "table_sha256": "ffe9cc783de4dd87f5f531f0a8f04fb36d64bda69ef4e76d8b5c3e8d3d6b63c0"
+    },
+    {
+      "A_minus_sum_L_E": "0",
+      "case_id": "SYN-02",
+      "determinate": true,
+      "memberships": {
+        "BS01": "PASS",
+        "BS02": "PASS",
+        "BS03": "PASS",
+        "BS04": "PASS",
+        "BS05": "PASS"
+      },
+      "table_sha256": "16cc7ebc1dcaff71020f195d53263fba7f0e44a4ee007da512b3e7f03a343bec"
+    },
+    {
+      "A_minus_sum_L_E": "1",
+      "case_id": "SYN-03",
+      "determinate": true,
+      "memberships": {
+        "BS01": "VIOLATED",
+        "BS02": "PASS",
+        "BS03": "PASS",
+        "BS04": "PASS",
+        "BS05": "NOT_ASSESSED"
+      },
+      "table_sha256": "4808d3e5985c0d1817bc1c830fbb5b01abaca8020a6f7bc9391c46f232021aeb"
+    },
+    {
+      "A_minus_sum_L_E": "0",
+      "case_id": "SYN-04",
+      "determinate": true,
+      "memberships": {
+        "BS01": "PASS",
+        "BS02": "VIOLATED",
+        "BS03": "PASS",
+        "BS04": "PASS",
+        "BS05": "NOT_ASSESSED"
+      },
+      "table_sha256": "b2039117c52d88734026ade2da66dbd74283ff03219901418e4504d983f22a4a"
+    },
+    {
+      "A_minus_sum_L_E": "0",
+      "case_id": "SYN-05",
+      "determinate": true,
+      "memberships": {
+        "BS01": "PASS",
+        "BS02": "PASS",
+        "BS03": "VIOLATED",
+        "BS04": "VIOLATED",
+        "BS05": "VIOLATED"
+      },
+      "table_sha256": "6325ad32be59d05b3cfb43f66bfb86b80c5dc76207efedd92ecf1643aebdde4f"
+    }
+  ],
+  "determinate_memberships": 25,
+  "rule_blob": "e540d7fc0936201983276d9cef7724aa918a7d4b",
+  "status": "PASS"
+}

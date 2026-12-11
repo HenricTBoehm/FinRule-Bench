@@ -1,0 +1,16 @@
+{
+  "run_id": "CSFP-01",
+  "status": "HOLD",
+  "order": ["AB", "BA", "AB", "BA", "AB"],
+  "model": {
+    "provider": "OpenAI Responses API",
+    "model_id": "gpt-5.4-mini-2026-03-17",
+    "version": "2026-03-17",
+    "max_output_tokens": 1536,
+    "sampling": {"temperature": 0, "reasoning_effort": "none"},
+    "tool_access": [],
+    "timeout_ms": 60000,
+    "retries": 0,
+    "store": false
+  }
+}
