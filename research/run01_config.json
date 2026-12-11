@@ -1,0 +1,20 @@
+{
+  "version": "0.1.2",
+  "run_id": "Run01",
+  "status": "HOLD",
+  "rule_path": "research/RULE_SEMANTICS_v0.1.2.md",
+  "rule_blob": "e540d7fc0936201983276d9cef7724aa918a7d4b",
+  "rule_reference_commit": "8323120ad25985f1e3ed70a06adc555e9fd658ad",
+  "order": ["AB", "BA", "AB", "BA", "AB"],
+  "model": {
+    "provider": null,
+    "model_id": null,
+    "version": null,
+    "max_output_tokens": null,
+    "sampling": null,
+    "tool_access": [],
+    "timeout_ms": null
+  },
+  "reference_release_path": "research/run01_reference_release.json",
+  "note": "Owner must approve frozen rules and blind references separately. This config cannot authorize release."
+}

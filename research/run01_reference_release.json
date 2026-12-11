@@ -1,0 +1,7 @@
+{
+  "version": "0.1.2",
+  "run_id": "Run01",
+  "status": "HOLD",
+  "cases": [],
+  "note": "Custodian-controlled placeholder. Five released cases require case_id, table_path, table_sha256, reference_codes and reference_lock_sha256. No current cases released."
+}
