@@ -20,6 +20,13 @@ CSFP-02 synthetic case-generation frame. This is not a population estimate for
 financial statements, and it is not evidence of general comparative
 effectiveness or PADC/DEA efficacy.
 
+CSFP-02 is an **extended exploratory comparative study**, not a confirmatory
+study powered to establish a ten-percentage-point effect. Results for the
+constructed case set will be reported descriptively; any model-dependent
+statistical inference will be explicitly limited to the prespecified synthetic
+case-generation frame. A non-significant result will not be interpreted as
+equivalence.
+
 ## Design
 
 - 100 new synthetic balance sheets, each assessed independently by both arms.
@@ -61,3 +68,16 @@ and generated stimuli require separate scientific-owner acceptance. Until then
 there must be no inference requests.
 
 FinRule-Bench empirical screening remains suspended. RSF-01-r3 remains frozen.
+
+## Diagnostic assessment boundary
+
+Diagnostic assessment receives the rendered stimulus, frozen rule
+specification, raw response, and frozen parser output for one case/arm.
+Assessors do not receive the paired-arm response, aggregate results, or the
+arm's comparative outcome. Complete arm blinding cannot be guaranteed because
+response structure may reveal the prompt condition; this limitation is
+recorded rather than treated as absent blinding.
+
+Diagnostic labels are multi-label and may include
+`UNKNOWN_OR_INDETERMINATE`. They describe supported observable mechanisms only
+and must not claim access to hidden model reasoning.

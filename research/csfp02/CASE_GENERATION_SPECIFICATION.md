@@ -68,3 +68,20 @@ reference freeze. Model-facing prompts will contain only the frozen prompt,
 operative rule text, and statement; they will not contain case IDs, strata,
 reference codes, hashes, seeds, or generator metadata. CSFP-01 files and
 archive are read-only inputs and are not copied as CSFP-02 cases.
+
+Every case also records a structural-family identifier, matched-control-group
+identifier, stratum, generator version/identifier, renderer
+version/identifier, and generation seed. These are custodian metadata and are
+excluded from model-facing materials.
+
+## Structural-family sensitivity analysis
+
+The primary analysis pools all cases as specified in the protocol. A
+prespecified sensitivity analysis aggregates exact-match outcomes by
+structural family and computes family-weighted arm rates and paired
+differences, giving each family equal weight rather than allowing a large
+family to dominate. It reports the range and direction of family-level
+differences and matched-control-group results separately. Families with fewer
+than two complete pairs are listed but not assigned a standalone inferential
+test. This is exploratory and does not replace the primary case-level
+analysis.

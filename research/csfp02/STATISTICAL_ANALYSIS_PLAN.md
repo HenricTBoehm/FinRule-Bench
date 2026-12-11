@@ -13,9 +13,8 @@ The primary null is `delta = 0`; the alternative is `delta != 0`. The paired
 test is a two-sided exact McNemar test at alpha 0.05, conditioning on the
 number of discordant pairs. The analysis reports the exact p-value, the
 discordant counts (`B-only`, `A-only`), the paired difference, and a 95%
-confidence interval for the paired difference using a prespecified exact
-discordant-pair interval method. No stratum or arm result supersedes this
-endpoint.
+Newcombe paired-proportion confidence interval defined below. No stratum or
+arm result supersedes this endpoint.
 
 ## Minimum relevant effect and sensitivity
 
@@ -39,6 +38,29 @@ discordance assumption must be accepted with the protocol. This sensitivity
 analysis is prospective and will not be replaced by an observed-effect
 calculation.
 
+The multinomial power model assumes independent and identically distributed
+paired outcomes. That is an approximation to this stratified synthetic design,
+not a claim that generated cases are IID. Observed structural-family and
+stratum composition will be reported alongside power interpretation.
+
+## Paired-difference confidence interval implementation
+
+Let `c` be B-only pairs, `b` A-only pairs, and `n=100`. Set `p1=c/n`,
+`p2=b/n`, and `delta_hat=p1-p2`. Compute separate 95% Wilson score intervals
+`[L1,U1]` and `[L2,U2]` for the two discordant proportions using
+`z=1.959963984540054`. Report the Newcombe hybrid interval:
+
+```
+lower = delta_hat - sqrt((p1-L1)^2 + (U2-p2)^2)
+upper = delta_hat + sqrt((U1-p1)^2 + (p2-L2)^2)
+```
+
+The planned pure-standard-library implementation will use integer `b`, `c`,
+and `n`, no continuity correction, and clip only final endpoints to `[-1,1]`.
+Its offline tests must include zero-discordance cases before full preparation
+is accepted. This interval is descriptive alongside the exact McNemar p-value;
+neither result supports an equivalence claim.
+
 ## Secondary endpoints
 
 Report, by arm and stratum:
@@ -61,20 +83,36 @@ Missing, invalid, or abstaining responses are not exact matches. Report a
 complete-pair sensitivity analysis separately; do not silently replace,
 retry, or impute responses.
 
-CSFP-01 diagnostic categories are operationalized prospectively as:
+Observable outcome categories retain the existing definitions. Separately,
+diagnostic mechanisms are multi-label and operationalized as follows:
 
-1. transport/configuration failure;
-2. invalid final-line contract;
-3. explicit abstention;
-4. exact code-set mismatch, separated into false-positive and false-negative
-   codes; and
-5. pair discordance.
+1. **Evidence Grounding Failure:** a material table/schedule fact is asserted,
+   omitted, or misread contrary to the rendered stimulus.
+2. **Inference Failure:** correctly identified evidence is miscomputed,
+   miscombined, or used for an unsupported conclusion before rule application.
+3. **Rule Application Failure:** the wrong frozen rule, glossary, or test is
+   applied to otherwise adequate evidence and inference.
+4. **Output Contract Violation:** the raw response fails the frozen parser
+   contract, such as a missing, non-terminal, malformed, or invalid final line.
+5. **Inappropriate Abstention:** the permitted abstention is emitted despite
+   sufficient determinate evidence under the frozen rule.
+6. **Unknown or indeterminate mechanism:** the observable record cannot support
+   a more specific label or distinguish among labels.
 
-A blinded diagnostic assessor labels mechanism categories from the raw reply
-and case-independent parser output without seeing the other arm's reply or
-the aggregate result. A second assessor independently labels a prespecified
-sample or all disputed cases; disagreements are adjudicated and retained.
-Mechanism labels remain exploratory and cannot alter primary scoring.
+Transport/configuration failure, missing or incomplete responses, and exact
+code-set mismatch remain observable outcome/resource categories, not
+mechanisms. The diagnostic assessor receives the rendered stimulus, frozen
+rule specification, raw response, and parser output, but not the paired
+response or aggregate results. Complete arm blinding cannot be guaranteed
+because response structure may reveal the prompt condition.
+
+A second assessor labels all cases in a prespecified 20% simple random sample,
+stratified by case stratum and observable outcome category, plus every case
+initially labelled `UNKNOWN_OR_INDETERMINATE` or disputed by assessor one.
+The seed and selected IDs are frozen before assessment. Report raw agreement
+and Cohen's kappa per label; multi-label agreement is reported per label.
+Disagreements are adjudicated and retained. Mechanism labels cannot alter
+primary scoring.
 
 ## Analysis lock
 
