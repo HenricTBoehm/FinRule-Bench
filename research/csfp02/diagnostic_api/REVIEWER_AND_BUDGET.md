@@ -1,0 +1,19 @@
+# Reviewer proposal and pre-approval budget
+
+**Proposed, not authorized.** Use `gpt-5.4-2026-03-05` for both first lanes with low reasoning effort, low text verbosity, strict structured JSON, standard/default service tier, 4,096 maximum output tokens including reasoning, no tools, `store:false`, and truncation disabled. Do not specify temperature, sampling controls, an alias, previous response IDs, conversation, or a cache key. The diagnostic task requires comparing evidence, inferences, rule semantics and response format; prefer the full snapshot to automatically reusing the Nano model under assessment. No empirical claim of diagnostic superiority has been established. `gpt-5.4-mini-2026-03-17` is a cheaper separately eligible alternative only if the owner approves a revised binding; it is not an independent model family or an automatic fallback. For the second reviewer, prefer a genuinely separate process/operator and a human or model from a different family that fits the approved privacy and isolation requirements. Second-stage costs use GPT-5.4 as a planning equivalent, not a second-stage model selection.
+
+Sources: [GPT-5.4 dated snapshots and pricing](https://developers.openai.com/api/docs/models/gpt-5.4), [GPT-5.4 mini](https://developers.openai.com/api/docs/models/gpt-5.4-mini), [Responses parameters](https://developers.openai.com/api/reference/resources/responses/methods/create), [reasoning usage](https://developers.openai.com/api/docs/guides/reasoning), [provider data controls](https://developers.openai.com/api/docs/guides/your-data), [model retrieval](https://developers.openai.com/api/reference/resources/models/methods/retrieve).
+
+## Resource estimates
+
+USD at standard uncached input $2.50/M tokens and output $15/M tokens, excluding tax or subsequent price changes; no caching discount assumed. Recorded usage, latency and charged cost may differ. The base second-pass budget is for 40 assessments; the sealed base IDs are not needed to estimate the budget.
+
+| Scope | Input/output at 8,000/2,000 per item | Expected cost | Conservative input/output at 33,792/4,096 per item | Planning envelope |
+|---|---:|---:|---:|---:|
+| First pass (200) | 1,600,000 / 400,000 | $10.00 | 6,758,400 / 819,200 | $29.1840 |
+| Base second pass (40) | 320,000 / 80,000 | $2.00 | 1,351,680 / 163,840 | $5.8368 |
+| Total (240) | 1,920,000 / 480,000 | $12.00 | 8,110,080 / 983,040 | $35.0208 |
+
+The conservative input figure uses the 32 KiB serialized request limit plus 1,024 token-equivalent framing reserve, a conservative budget proxy, **not** a server-enforced token or dollar limit. Confirm pricing and any project rate/usage limits at execution approval. Suggested ceilings: authorize at most **$30 for 200 first-pass attempts**; reserve **$6 for the 40 second-pass base** pending separate approval. Each additional required second review adds roughly $0.05 expected or $0.14592 by the conservative envelope. If all 200 first records qualified for the second pass, second-pass-only planning would be about $10 expected or $29.184 conservatively. Do not drop required additions to stay within the estimate: recalculate and obtain separate owner approval for the actual post-lock selection. Requests are serial within each lane. Using 180 seconds per attempt as a planning scenario gives about 5h per 100-request lane and 2h for 40 serial base second attempts, plus local overhead. The 180-second network timeout applies per socket operation, not to the total attempt or lane.
+
+Use only the exact snapshot metadata endpoint to confirm API account access. Do not use a sample POST or an API token-count request to validate real payloads during preparation. The latter is not inference but still sends restricted material to the provider. On successful approval, record the returned model ID, token counts, provider request ID when available, and local latency; retain missing usage as unavailable rather than imputing it.
