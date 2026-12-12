@@ -426,5 +426,177 @@ class Tests(unittest.TestCase):
             self.assertEqual(x.main(["execute",*args,"--approval",str(self.d/"missing.json"),
                                      "--approval-sha256","0"*64,"--output-dir",str(self.root)]),2)
 
+class RecoveryTests(unittest.TestCase):
+    def setUp(self):
+        self.temp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.d=Path(self.temp.name)
+        self.home=self.d/"canonical-home"
+        self.home.mkdir(mode=0o700)
+        self.home_patch=patch.object(x,"private_home",return_value=self.home)
+        self.home_patch.start()
+        self.addCleanup(self.home_patch.stop)
+        self.zip=self.d/"lane.zip"
+        self.package_sha=fixture_pack(self.zip,count=100)
+        self.data,self.items=x.load_package(self.zip,self.package_sha,count=100)
+        current,self.requests=x.make_plan("01",self.package_sha,self.data,self.items)
+        self.plan=dict(current,client_sha256="0"*64)
+        self.old_approval=authorization(self.plan)
+        self.root=self.d/"run"
+        fd,run=x.initialize(self.root,self.plan,self.old_approval,
+                            x.sha(self.old_approval))
+        ledger=x.Ledger(self.root,self.plan)
+        consumption=x.Consumption(self.plan)
+        consumption.bind(self.root,run,ledger)
+        self.first=next(iter(self.items))
+        ledger.append(self.first,"STARTED")
+        consumption.reserve(self.first,ledger.jobs[self.first])
+        consumption.close()
+        os.close(fd)
+        self.recovery_approval=self.make_recovery_approval()
+        self.recovery_sha=x.sha(self.recovery_approval)
+        self.source_commit="a"*40
+    def make_recovery_approval(self,**changes):
+        fields={
+            "decision":"AUTHORIZE_DIAGNOSTIC_RECOVERY",
+            "protocol":x.VERSION,"stage":"first-recovery","lane":"01",
+            "source_commit":"a"*40,
+            "client_sha256":x.executing_client_sha256(),
+            "original_run_id":json.loads((self.root/"run.json").read_text())["run_id"],
+            "original_approval_sha256":x.sha(self.old_approval),
+            "original_plan_sha256":x.sha(x.encode(self.plan)),
+            "original_started_event_sha256":x.sha(
+                (self.root/"events"/"000001.json").read_bytes()),
+            "original_consumption_sha256":x.sha(
+                (self.home/".csfp02-diagnostic-state-v1"/self.package_sha/
+                 "authorization-consumed.json").read_bytes()),
+            "original_reservation_sha256":x.sha(
+                (self.home/".csfp02-diagnostic-state-v1"/self.package_sha/
+                 "000001.reservation.json").read_bytes()),
+            "package_sha256":self.package_sha,
+            "consumed_sequence":1,"remaining_jobs":99,
+            "original_job_count":100,
+            "reserved_micro_usd":x.RESERVATION_MICROUSD,
+            "remaining_local_cap_micro_usd":x.LANE_CAP_MICROUSD-x.RESERVATION_MICROUSD,
+            "no_retry_sequence_1":True,"no_replacement_request":True,
+            "provider_transmission_observed":False,"reviewer_model":x.MODEL,
+            "scientific_owner":"Synthetic recovery fixture",
+            "approved_at_utc":"2020-01-02T03:04:05Z",
+        }
+        fields.update(changes)
+        return x.encode(fields)
+    def accept(self,method,endpoint,wire):
+        self.assertEqual((method,endpoint),("POST","/v1/responses"))
+        item=x.decode(x.decode(wire)["input"][1]["content"].encode())
+        return "RECEIVED",200,provider(item),"synthetic-request-id",42
+    def recover(self,transport=None):
+        return x.recover_jobs(self.root,self.zip,self.package_sha,
+                              self.recovery_approval,self.recovery_sha,
+                              self.source_commit,
+                              transport=transport or self.accept)
+    def test_executing_source_hash_mismatch_and_old_approval_rejected(self):
+        with self.assertRaisesRegex(x.Refusal,"executing source"):
+            x.approved(self.old_approval,x.sha(self.old_approval),self.plan)
+    def test_valid_recovery_uses_only_99_jobs_and_preserves_prefix(self):
+        original=(self.root/"events"/"000001.json").read_bytes()
+        result=self.recover()
+        self.assertEqual(result["attempted"],100)
+        self.assertEqual(result["unattempted"],0)
+        self.assertEqual(result["recovery_sequence_1"],"INTERRUPTED_NO_RETRY")
+        self.assertEqual(len(list(self.root.joinpath("events").iterdir())),200)
+        self.assertEqual((self.root/"events"/"000001.json").read_bytes(),original)
+        self.assertEqual(result["registry_reserved_microusd"],x.LANE_CAP_MICROUSD)
+    def test_recovery_refuses_tampered_original_ledger(self):
+        p=self.root/"events"/"000001.json"
+        p.chmod(0o600)
+        p.write_bytes(p.read_bytes()+b" ")
+        with self.assertRaises(x.Refusal):
+            self.recover(lambda *a:self.fail("tampered recovery sent"))
+    def test_recovery_refuses_tampered_consumption_record(self):
+        p=self.home/".csfp02-diagnostic-state-v1"/self.package_sha/"000001.reservation.json"
+        p.chmod(0o600)
+        p.write_bytes(p.read_bytes()+b" ")
+        with self.assertRaises(x.Refusal):
+            self.recover(lambda *a:self.fail("tampered registry sent"))
+    def test_recovery_refuses_sequence_one_retransmission(self):
+        sent=[]
+        def transport(method,endpoint,wire):
+            item=x.decode(x.decode(wire)["input"][1]["content"].encode())
+            sent.append(item["response_id"])
+            return self.accept(method,endpoint,wire)
+        result=self.recover(transport)
+        self.assertEqual(len(sent),99)
+        self.assertNotIn(self.first,sent)
+        self.assertEqual(result["result_counts"]["INTERRUPTED_NO_RETRY"],1)
+    def test_recovery_refuses_wrong_remaining_count(self):
+        self.recovery_approval=self.make_recovery_approval(remaining_jobs=98)
+        self.recovery_sha=x.sha(self.recovery_approval)
+        with self.assertRaisesRegex(x.Refusal,"recovery approval binding"):
+            self.recover(lambda *a:self.fail("wrong-count recovery sent"))
+    def test_recovery_refuses_budget_binding_overrun(self):
+        self.recovery_approval=self.make_recovery_approval(
+            remaining_local_cap_microusd=x.LANE_CAP_MICROUSD)
+        self.recovery_sha=x.sha(self.recovery_approval)
+        with self.assertRaisesRegex(x.Refusal,"recovery approval binding"):
+            self.recover(lambda *a:self.fail("over-budget recovery sent"))
+    def test_duplicate_recovery_authorization_refused_after_completion(self):
+        self.recover()
+        with self.assertRaisesRegex(x.Refusal,"already complete"):
+            self.recover(lambda *a:self.fail("duplicate recovery sent"))
+    def test_concurrent_recovery_attempts_are_locked(self):
+        ctx=multiprocessing.get_context("fork")
+        sending=ctx.Event()
+        release=ctx.Event()
+        result=ctx.Queue()
+        def network(method,endpoint,wire):
+            sending.set()
+            if not release.wait(5):
+                raise AssertionError("recovery race timed out")
+            return self.accept(method,endpoint,wire)
+        def first():
+            try:
+                result.put(self.recover(network)["attempted"])
+            except BaseException as e:
+                result.put(repr(e))
+        child=ctx.Process(target=first)
+        child.start()
+        try:
+            self.assertTrue(sending.wait(5))
+            with self.assertRaises(BlockingIOError):
+                self.recover(lambda *a:self.fail("concurrent recovery sent"))
+        finally:
+            release.set()
+            child.join(10)
+            if child.is_alive():
+                child.kill()
+                child.join()
+        self.assertEqual(result.get(timeout=2),100)
+    def test_interruption_resumes_without_replaying_started_job(self):
+        calls=[]
+        def interrupt(method,endpoint,wire):
+            item=x.decode(x.decode(wire)["input"][1]["content"].encode())
+            calls.append(item["response_id"])
+            raise KeyboardInterrupt
+        with self.assertRaises(KeyboardInterrupt):
+            self.recover(interrupt)
+        result=self.recover(self.accept)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(result["result_counts"]["INTERRUPTED_NO_RETRY"],2)
+        self.assertEqual(result["attempted"],100)
+    def test_systemic_stop_persists_across_recovery(self):
+        def stop(method,endpoint,wire):
+            return "RECEIVED",401,b'{}',"synthetic",1
+        result=self.recover(stop)
+        self.assertEqual(result["systemic_stops"],["HTTP_ERROR"])
+        with self.assertRaisesRegex(x.Refusal,"systemic stop"):
+            self.recover(lambda *a:self.fail("post-stop recovery sent"))
+    def test_incomplete_recovery_can_be_archived_without_scientific_acceptance(self):
+        def stop(method,endpoint,wire):
+            return "RECEIVED",401,b'{}',"synthetic",1
+        self.recover(stop)
+        report=x.archive(self.root,self.d/"return.zip")
+        self.assertEqual(report["scientific_acceptance"],"HOLD")
+        self.assertEqual(report["attempted"],2)
+
 if __name__=="__main__":
     unittest.main()

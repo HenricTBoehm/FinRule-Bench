@@ -71,6 +71,9 @@ def require(test, reason):
 def sha(b):
     return hashlib.sha256(b).hexdigest()
 
+def executing_client_sha256():
+    return sha(Path(__file__).resolve().read_bytes())
+
 def encode(x):
     return (json.dumps(x, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
             + "\n").encode()
@@ -165,12 +168,12 @@ def make_plan(lane, package_sha, data, items):
             "max_payload_bytes":MAX_PAYLOAD,"max_reply_bytes":MAX_REPLY,
             "planning_input_allowance":INPUT_ALLOWANCE,
             "reservation_microusd_per_attempt":RESERVATION_MICROUSD,"lane_cap_microusd":LANE_CAP_MICROUSD,
-            "client_sha256":sha(Path(__file__).read_bytes()),
+            "client_sha256":executing_client_sha256(),
             "jobs":[{"response_id":cid,"request_sha256":sha(w),"request_bytes":len(w)}
                     for cid,w in sorted(requests.items())]}
     return plan, requests
 
-def approved(raw, expected, plan):
+def approved(raw, expected, plan, require_executing_source=True):
     require(bool(HEX.fullmatch(expected)) and sha(raw) == expected, "approval hash mismatch")
     a = decode(raw)
     bindings = {"decision":"AUTHORIZE_DIAGNOSTIC_FIRST_PASS","protocol":VERSION,
@@ -179,6 +182,9 @@ def approved(raw, expected, plan):
                 "reviewer_model":MODEL,"job_count":len(plan["jobs"])}
     require(type(a) is dict and {k:a.get(k) for k in bindings} == bindings and
             set(a) == set(bindings) | {"scientific_owner","approved_at_utc"}, "approval binding mismatch")
+    if require_executing_source:
+        require(plan["client_sha256"] == executing_client_sha256(),
+                "approved client hash does not match executing source")
     t = a["approved_at_utc"]
     try:
         valid_time = (type(t) is str and t.endswith("Z") and
@@ -187,6 +193,53 @@ def approved(raw, expected, plan):
         valid_time = False
     require(type(a["scientific_owner"]) is str and bool(a["scientific_owner"].strip())
             and valid_time, "approval owner or timestamp missing/invalid")
+    return a
+
+def recovery_approved(raw, expected, plan, run, package_sha, source_commit,
+                      original_event_sha, original_consumption_sha,
+                      original_reservation_sha):
+    require(re.fullmatch(r"[0-9a-f]{40}", source_commit),
+            "malformed recovery source commit")
+    require(bool(HEX.fullmatch(expected)) and sha(raw) == expected,
+            "recovery approval hash mismatch")
+    a = decode(raw)
+    bindings = {
+        "decision":"AUTHORIZE_DIAGNOSTIC_RECOVERY",
+        "protocol":VERSION,
+        "stage":"first-recovery",
+        "lane":plan["lane"],
+        "source_commit":source_commit,
+        "client_sha256":executing_client_sha256(),
+        "original_run_id":run["run_id"],
+        "original_approval_sha256":run["owner_approval_sha256"],
+        "original_plan_sha256":sha(encode(plan)),
+        "original_started_event_sha256":original_event_sha,
+        "original_consumption_sha256":original_consumption_sha,
+        "original_reservation_sha256":original_reservation_sha,
+        "package_sha256":package_sha,
+        "consumed_sequence":1,
+        "remaining_jobs":99,
+        "original_job_count":len(plan["jobs"]),
+        "reserved_micro_usd":RESERVATION_MICROUSD,
+        "remaining_local_cap_micro_usd":LANE_CAP_MICROUSD-RESERVATION_MICROUSD,
+        "no_retry_sequence_1":True,
+        "no_replacement_request":True,
+        "provider_transmission_observed":False,
+        "reviewer_model":MODEL,
+    }
+    require(type(a) is dict and {k:a.get(k) for k in bindings} == bindings and
+            set(a) == set(bindings) | {"scientific_owner","approved_at_utc"},
+            "recovery approval binding mismatch")
+    t = a["approved_at_utc"]
+    try:
+        valid_time = (type(t) is str and t.endswith("Z") and
+                      dt.datetime.fromisoformat(t.replace("Z","+00:00")) <= dt.datetime.now(dt.timezone.utc))
+    except ValueError:
+        valid_time = False
+    require(type(a["scientific_owner"]) is str and bool(a["scientific_owner"].strip())
+            and valid_time, "recovery owner or timestamp missing/invalid")
+    require(plan["client_sha256"] != executing_client_sha256(),
+            "recovery must replace a prior client binding")
     return a
 
 def response_fields(value, item):
@@ -452,6 +505,30 @@ class Consumption:
             "claim_sha256":sha(encode(self.claim)),"response_id":cid,
             "result":state,"http_status":http_status,"detected_at_utc":utc()}))
 
+class RecoveryConsumption:
+    """Durably consumes one prospective recovery approval per run."""
+    def __init__(self, approval_sha):
+        require(bool(HEX.fullmatch(approval_sha)), "invalid recovery approval identity")
+        base=private_home()/".csfp02-diagnostic-recovery-v1"
+        private_state_dir(base)
+        self.directory=base/approval_sha
+        private_state_dir(self.directory)
+        self.fd=lock(self.directory, True)
+
+    def close(self):
+        os.close(self.fd)
+
+    def bind(self, claim):
+        path=self.directory/"authorization-consumed.json"
+        raw=encode(claim)
+        if path.exists():
+            require(exactfile(path)==raw,
+                    "recovery authorization was consumed by a different run")
+            return
+        require(set(p.name for p in self.directory.iterdir())=={".lock"},
+                "recovery registry contains unexpected state")
+        write_once(path,raw)
+
 def file_manifest(root):
     names={p.name for p in root.iterdir()}
     require(names in (ROOT_NAMES,ROOT_NAMES|{"consumption-anchor.json"}),"unexpected or missing run artifacts")
@@ -605,6 +682,134 @@ def run_jobs(root, plan, requests, items, approval, approval_sha, transport=http
     finally:
         consumption.close()
 
+def recover_jobs(root, package, package_sha, recovery, recovery_sha, source_commit,
+                 transport=http):
+    """Continue one preserved run without reissuing its consumed first attempt."""
+    data,items=load_package(package,package_sha)
+    root=root.resolve()
+    state_root=private_home()/".csfp02-diagnostic-state-v1"
+    require(root != state_root and state_root not in root.parents,
+            "output directory cannot be in the authorization registry")
+    fd=lock(root, True)
+    recovery_registry=None
+    consumption=None
+    try:
+        run=decode(exactfile(root/"run.json"))
+        plan=decode(exactfile(root/"plan.json"))
+        old_approval=exactfile(root/"owner-approval.json")
+        registry_dir=(private_home()/".csfp02-diagnostic-state-v1"/package_sha)
+        original_event_sha=sha(exactfile(root/"events/000001.json"))
+        original_consumption_sha=sha(exactfile(registry_dir/"authorization-consumed.json"))
+        original_reservation_sha=sha(exactfile(registry_dir/"000001.reservation.json"))
+        require(run["protocol"]==VERSION and run["stage"]=="first" and
+                run["lane"]=="01" and run["package_sha256"]==package_sha and
+                run["plan_sha256"]==sha(encode(plan)) and
+                run["owner_approval_sha256"]==sha(old_approval),
+                "original run binding mismatch")
+        approved(old_approval,run["owner_approval_sha256"],plan,
+                 require_executing_source=False)
+        current_plan,requests=make_plan(plan["lane"],package_sha,data,items)
+        require(set(current_plan)==set(plan) and
+                all(current_plan[k]==plan[k] for k in plan if k!="client_sha256") and
+                current_plan["client_sha256"]==executing_client_sha256(),
+                "recovery request plan differs from preserved plan")
+        require(plan["client_sha256"] != executing_client_sha256(),
+                "recovery requires a changed executing source")
+        ledger=Ledger(root,plan)
+        ordered=list(ledger.jobs)
+        require(len(ordered)==100 and len(ledger.states)<=100,
+                "recovery job count is not exactly 100")
+        require(len(ledger.states)<100,"recovery already complete")
+        first=ordered[0]
+        require(first in ledger.states and
+                (ledger.states[first]=="STARTED" or
+                 ledger.finished.get(first)=="INTERRUPTED_NO_RETRY"),
+                "recovery does not identify the consumed first attempt")
+        require(not ledger.systemic,"recovery cannot cross a systemic stop")
+        started=[cid for cid,state in ledger.states.items() if state=="STARTED"]
+        require(len(started)<=1 and
+                (not started or ordered.index(started[0])==len(ledger.states)-1),
+                "recovery ledger has multiple or out-of-order open attempts")
+        if ledger.finished.get(first):
+            require(ledger.finished[first]=="INTERRUPTED_NO_RETRY",
+                    "sequence 1 has a non-recovery terminal result")
+        require(f"assessments/{first}.json" not in ledger.manifest and
+                f"bodies/{first}.body" not in ledger.manifest,
+                "consumed sequence has an unexpected response artifact")
+        recovery_approved(recovery,recovery_sha,plan,run,package_sha,source_commit,
+                          original_event_sha,original_consumption_sha,
+                          original_reservation_sha)
+        recovery_registry=RecoveryConsumption(recovery_sha)
+        recovery_registry.bind({
+            "protocol":VERSION,"run_id":run["run_id"],"lane":"01",
+            "canonical_run_path":str(root),
+            "recovery_approval_sha256":recovery_sha,
+            "original_plan_sha256":run["plan_sha256"],
+            "original_approval_sha256":run["owner_approval_sha256"],
+            "package_sha256":package_sha,
+            "client_sha256":executing_client_sha256(),
+            "source_commit":source_commit,
+            "consumed_sequence":1,"remaining_jobs":99,
+            "remaining_local_cap_microusd":LANE_CAP_MICROUSD-RESERVATION_MICROUSD})
+        consumption=Consumption(plan)
+        consumption.bind(root,run,ledger)
+        for cid,state in list(ledger.states.items()):
+            if state=="STARTED":
+                require(f"assessments/{cid}.json" not in ledger.manifest,
+                        "open recovery attempt has an assessment; preserve and inspect")
+                if cid not in consumption.reservations:
+                    consumption.reserve(cid,ledger.jobs[cid])
+                ledger.append(cid,"FINISHED",result="INTERRUPTED_NO_RETRY",
+                              raw_sha256=ledger.manifest.get(f"bodies/{cid}.body"),
+                              assessment_sha256=None,http_status=None,
+                              provider_request_id=None,elapsed_ns=None,
+                              provider_response_id=None,returned_model=None,usage=None,
+                              recovery_reason=("sequence 1 failed before provider transmission"
+                                               if cid==first else
+                                               "recovery interrupted before completion"))
+        require(ledger.finished.get(first)=="INTERRUPTED_NO_RETRY",
+                "sequence 1 was not terminally consumed")
+        for cid in sorted(requests):
+            if cid in ledger.states:
+                continue
+            wire=requests[cid]
+            require(sha(wire)==ledger.jobs[cid]["request_sha256"],
+                    "recovery request hash mismatch")
+            ledger.append(cid,"STARTED")
+            consumption.reserve(cid,ledger.jobs[cid])
+            state,http_status,raw,request_id,ns=transport(
+                "POST","/v1/responses",wire)
+            a=None
+            if state=="RECEIVED":
+                state,a=classify(raw,http_status,items[cid],utc(),run["assessor_id"])
+            terminal=http_status in TERMINAL_HTTP or state in TERMINAL_RESULTS
+            if terminal:
+                consumption.stop(cid,state,http_status)
+            raw_sha=ledger.save(f"bodies/{cid}.body",raw) if raw is not None else None
+            assessment_sha=None
+            if a is not None:
+                assessment_sha=ledger.save(f"assessments/{cid}.json",encode(a))
+            ledger.append(cid,"FINISHED",result=state,raw_sha256=raw_sha,
+                          assessment_sha256=assessment_sha,http_status=http_status,
+                          provider_request_id=request_id,elapsed_ns=ns,
+                          **provider_metadata(raw))
+            if terminal or state=="PARTIAL_INTERRUPTED":
+                break
+        result={**summarize(ledger),
+                "recovery_authorized":True,
+                "recovery_sequence_1":"INTERRUPTED_NO_RETRY",
+                "registry_reserved_microusd":len(consumption.reservations)*RESERVATION_MICROUSD}
+        require(result["attempted"]<=100 and
+                result["nominal_ledger_attempt_cost_microusd"]<=LANE_CAP_MICROUSD,
+                "recovery exceeded the planned attempt or budget cap")
+        return result
+    finally:
+        if consumption is not None:
+            consumption.close()
+        if recovery_registry is not None:
+            recovery_registry.close()
+        os.close(fd)
+
 def summarize(ledger):
     c = {k:0 for k in sorted(REPLY_STATUSES)}
     for status in ledger.finished.values():
@@ -632,7 +837,8 @@ def archive(root,dest):
         require(run["plan_sha256"]==sha(encode(plan)) and run["owner_approval_sha256"]==sha(a_raw)
                 and run["package_sha256"]==plan["package_sha256"] and run["lane"]==plan["lane"],
                 "archive run bindings mismatch")
-        a = approved(a_raw, run["owner_approval_sha256"],plan)
+        a = approved(a_raw, run["owner_approval_sha256"],plan,
+                     require_executing_source=False)
         summary = summarize(ledger)
         declaration = {"scientific_owner":a["scientific_owner"],"assessor_id":run["assessor_id"],
                        "reviewer_model":MODEL,"configuration":plan["config"],"scope":SCOPE,
@@ -673,6 +879,13 @@ def main(argv=None):
             s.add_argument("--approval",type=Path,required=True)
             s.add_argument("--approval-sha256",required=True)
             s.add_argument("--output-dir",type=Path,required=True)
+    s = sub.add_parser("recover")
+    s.add_argument("--package",type=Path,required=True)
+    s.add_argument("--sha256",required=True)
+    s.add_argument("--recovery-approval",type=Path,required=True)
+    s.add_argument("--recovery-approval-sha256",required=True)
+    s.add_argument("--source-commit",required=True)
+    s.add_argument("--output-dir",type=Path,required=True)
     sub.add_parser("availability")
     ar = sub.add_parser("archive")
     ar.add_argument("--output-dir",type=Path,required=True)
@@ -688,6 +901,12 @@ def main(argv=None):
                       "configuration_at_provider":"not tested"}
         elif a.command=="archive":
             result = archive(a.output_dir,a.archive)
+        elif a.command=="recover":
+            raw=exactfile(a.recovery_approval)
+            require(bool(os.environ.get("OPENAI_API_KEY","")),
+                    "OPENAI_API_KEY is unset")
+            result=recover_jobs(a.output_dir,a.package,a.sha256,raw,
+                                a.recovery_approval_sha256,a.source_commit)
         else:
             data,items = load_package(a.package,a.sha256)
             plan,requests = make_plan(a.lane,a.sha256,data,items)
