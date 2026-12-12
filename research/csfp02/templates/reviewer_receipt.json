@@ -1,0 +1,10 @@
+{
+  "pass": "PASS_1_OR_PASS_2",
+  "reviewer_id": "",
+  "generator_involved": null,
+  "other_pass_access": null,
+  "prior_disallowed_access": null,
+  "source_materials_only": null,
+  "locked_at": "",
+  "assessment_sha256": {}
+}

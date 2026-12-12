@@ -1,0 +1,15 @@
+{
+  "study_id": "CSFP-02",
+  "status": "HOLD",
+  "endpoint": "https://api.openai.com/v1/responses",
+  "model": "gpt-5.4-nano-2026-03-17",
+  "temperature": 0,
+  "reasoning": {"effort": "none"},
+  "max_output_tokens": 1536,
+  "tools": [],
+  "store": false,
+  "timeout_seconds": 60,
+  "retries": 0,
+  "planned_pairs": 100,
+  "planned_requests": 200
+}

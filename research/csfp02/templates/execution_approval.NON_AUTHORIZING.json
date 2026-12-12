@@ -1,0 +1,15 @@
+{
+  "study_id": "CSFP-02",
+  "execution_authorized": false,
+  "scientific_owner_accepted": false,
+  "approved_commit": null,
+  "jobs_sha256": null,
+  "approval_bundle_sha256": null,
+  "independent_reference_release": {
+    "status": "HOLD",
+    "validator_assessments": 0,
+    "reference_memberships": 0,
+    "unresolved_disagreements": null,
+    "release_sha256": null
+  }
+}

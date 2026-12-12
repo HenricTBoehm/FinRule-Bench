@@ -45,21 +45,12 @@ stratum composition will be reported alongside power interpretation.
 
 ## Paired-difference confidence interval implementation
 
-Let `c` be B-only pairs, `b` A-only pairs, and `n=100`. Set `p1=c/n`,
-`p2=b/n`, and `delta_hat=p1-p2`. Compute separate 95% Wilson score intervals
-`[L1,U1]` and `[L2,U2]` for the two discordant proportions using
-`z=1.959963984540054`. Report the Newcombe hybrid interval:
+Use Robert G. Newcombe (1998), [paired score interval, Method 10](https://www.site.uottawa.ca/~nat/Courses/csi5388/Newcombe.1998.pdf), §5 and Table III. Let e = both exact, b = A only, c = B only, h = neither, and n = e+b+c+h. Compute Wilson limits for the marginal proportions p=(e+c)/n and q=(e+b)/n. With X=e×h−b×c, use corrected X'=max(0,X−n/2) for positive X, and X'=X otherwise. The paired correlation phi is X' divided by sqrt((e+c)(e+b)(b+h)(c+h)), or 0 if that denominator is zero. For Wilson limits Lp/Up and Lq/Uq:
 
-```
-lower = delta_hat - sqrt((p1-L1)^2 + (U2-p2)^2)
-upper = delta_hat + sqrt((U1-p1)^2 + (p2-L2)^2)
-```
+- lower = (p−q) − sqrt((p−Lp)² + (Uq−q)² − 2phi(p−Lp)(Uq−q))
+- upper = (p−q) + sqrt((Up−p)² + (q−Lq)² − 2phi(Up−p)(q−Lq))
 
-The planned pure-standard-library implementation will use integer `b`, `c`,
-and `n`, no continuity correction, and clip only final endpoints to `[-1,1]`.
-Its offline tests must include zero-discordance cases before full preparation
-is accepted. This interval is descriptive alongside the exact McNemar p-value;
-neither result supports an equivalence claim.
+Clip final endpoints to [−1, 1]. Six published Table III examples and a zero-discordance case are tested offline. The superseded Wilson combination of c/n and b/n without a correlation term is not the paired Newcombe interval. The paired effect, all-planned denominator, and exact McNemar test are unchanged. Neither interval nor test establishes equivalence.
 
 ## Secondary endpoints
 
@@ -109,7 +100,7 @@ because response structure may reveal the prompt condition.
 A second assessor labels all cases in a prespecified 20% simple random sample,
 stratified by case stratum and observable outcome category, plus every case
 initially labelled `UNKNOWN_OR_INDETERMINATE` or disputed by assessor one.
-The seed and selected IDs are frozen before assessment. Report raw agreement
+Freeze the algorithm and seed before execution: SHA-256 rank / Hamilton apportionment, seed `CSFP-02-diagnostic-20261211-8081acbb`. The sampling units are the 200 planned case-arm records. Cell = case stratum × observed outcome category. Allocate floor(cell size / 5), distribute leftover slots by largest remainder with seeded ties, then select within cells by independent seeded hash ranks, without replacement. This gives exactly 40 base selections, including eligible slots whose record is missing. **No selected IDs exist before outcomes are closed.** After outcome closure, but before any diagnostic assessment, record the 40 IDs and bind the selection to the closed outcome file SHA-256. After the first diagnostic pass is locked, add all its disputed or UNKNOWN_OR_INDETERMINATE IDs. Keep this augmentation distinct from the 40 base draws and withhold the selection reason from assessor two. Report raw agreement
 and Cohen's kappa per label; multi-label agreement is reported per label.
 Disagreements are adjudicated and retained. Mechanism labels cannot alter
 primary scoring.

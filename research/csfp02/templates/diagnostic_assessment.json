@@ -1,0 +1,11 @@
+{
+  "response_id": "",
+  "assessor_id": "",
+  "access_scope": "single stimulus + frozen rules + raw response + frozen parser output",
+  "prior_exposure": "",
+  "labels": [],
+  "evidence_by_label": {},
+  "disputed": false,
+  "completed_at_utc": "",
+  "note": "Do not infer hidden mechanisms. No paired response, aggregate results, or comparative outcome."
+}

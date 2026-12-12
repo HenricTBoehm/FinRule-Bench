@@ -1,0 +1,3214 @@
+{
+  "study_id": "CSFP-02",
+  "status": "RELEASED_PENDING_EXECUTION_OWNER_ACCEPTANCE",
+  "accepted_lock_sha256": "6f20b95c0376be172799137debc2abdc7eb9246f893be8058fd65684be331aac",
+  "validator_assessments": 1000,
+  "reference_memberships": 500,
+  "unresolved_disagreements": 0,
+  "cases": [
+    {
+      "case_id": "S-02351BC9333B",
+      "stratum": "isolated_BS02",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-standard",
+      "stimulus_sha256": "9b188ec9d4d37244dbd7bc34f8d59873a1eb6bd3e3ee0629da63d255585ce55f",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-038BE0EB2AA6",
+      "stratum": "double",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-complex",
+      "stimulus_sha256": "df9361deb6726ed8e8a2564f3a6c52358911ebad4d230dc581fe76ace5b67663",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS03",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-0AEB5A9C4774",
+      "stratum": "double",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-complex",
+      "stimulus_sha256": "8f5c2c8674f48cc6ef0084afca8173927089c957cc664e2cc443bd6a67259a56",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-0B7790DC25CC",
+      "stratum": "clean_standard",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-standard",
+      "stimulus_sha256": "3e5aabac63d3f2e1806b3b8e86148ec5da5733f4801c70a98aeaa92fb92d88fc",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-13B887C43454",
+      "stratum": "isolated_BS02",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-complex",
+      "stimulus_sha256": "cc95fb68e97367c7eaef388b44abedda08c42f8c355b1609aec3f5f8d0916f22",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-16B045A237A0",
+      "stratum": "isolated_BS04",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-standard",
+      "stimulus_sha256": "802d39062449fab92a8c2cc564f6ba30e668027e8eef45aca36736e4f3539cf1",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-17CEA2B6360A",
+      "stratum": "isolated_BS01",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-standard",
+      "stimulus_sha256": "42f8c40afcb6e8496b6324c1fe6926ed7d1ceea1a15fdc27bae15a08b10d0d76",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-1B9E359FB9FB",
+      "stratum": "isolated_BS01",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-complex",
+      "stimulus_sha256": "d786010d8f5477cb4cbbaccc4d42ffe89f756b676fdf084672ae0aa5ad9c308b",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-1F90980CF0B1",
+      "stratum": "clean_standard",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-standard",
+      "stimulus_sha256": "820f09dfdc99723c904649ae13429f920f3cc8dbff3add9e5cf0fadf5b323333",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-21A42523A988",
+      "stratum": "double",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-standard",
+      "stimulus_sha256": "9cebdcdc160fbf16c8f1895ef029e83f155adab71d278786a794ab93f74eded8",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-25A825C266C1",
+      "stratum": "multi",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-standard",
+      "stimulus_sha256": "662c506963d9648e665af4ac50afeccd8200fc63a5a273ba49851712cc9480c1",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-27F87EF94287",
+      "stratum": "multi",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-standard",
+      "stimulus_sha256": "b47f02f7c584d36445cea81f70dd81d0e318f46113cbe08f88086107bf89c188",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02",
+        "BS03",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-2B3C52AE60F6",
+      "stratum": "double",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-standard",
+      "stimulus_sha256": "6aaf0b383b2bfcdca23b25a30cc28129f7509445a4f1d2f61f6a81660f3ed0eb",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS02",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-2F6235C510AC",
+      "stratum": "multi",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-standard",
+      "stimulus_sha256": "dbed400889c5b800698b6c178c94faa9f222ca81f69ac8a33fd45ccef04425ec",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS03",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-3670FBFFCDBD",
+      "stratum": "clean_standard",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-standard",
+      "stimulus_sha256": "b270fd38d79ff505e6903e316dd7b868fb614aadf454de16a290f3089380c048",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-36A15D7E314A",
+      "stratum": "clean_complex",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-complex",
+      "stimulus_sha256": "db9721b233adf99cc23ab74461766ba169842930b7fd5ea6fffb7d80c310e7b6",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-38E7B759D89C",
+      "stratum": "isolated_BS03",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-complex",
+      "stimulus_sha256": "c2857eb86960b61869bd6ad39337613a69a8ceed92f8695ede8ca8f3490d2b5c",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-3B4646D5166E",
+      "stratum": "double",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-complex",
+      "stimulus_sha256": "dfd4fcd23bc15386a90b24b05fd588d30fa7b64142bbb18b3899349da55ad6e3",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-3D6F5BC96FF1",
+      "stratum": "isolated_BS04",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-standard",
+      "stimulus_sha256": "2d33c0227fce3f42ae88f73751415bdde2dc49ea914f59beadc501cbc55d672c",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-4167FBADCDD4",
+      "stratum": "isolated_BS03",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-standard",
+      "stimulus_sha256": "e0fe5b589dcd5478d437508c1694707dae806f96f07212f60c1e64636cb94762",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-42901A03E725",
+      "stratum": "isolated_BS05",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-complex",
+      "stimulus_sha256": "b1e93f059324c85b9611f653632ae489bc2d5c62f84957c95b263ff9d1605086",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-4808ACAA9482",
+      "stratum": "double",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-standard",
+      "stimulus_sha256": "02f7b0e304f06ea6a00805cb505fd6b653a98fe5f97b074c8b5e66666e295706",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS03",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-48913FA2537B",
+      "stratum": "double",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-standard",
+      "stimulus_sha256": "51634596e28da3c6c1aef302eaccd654dcbd7623b49d12a81d85f772f1add67a",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02",
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-52403D614487",
+      "stratum": "clean_standard",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-standard",
+      "stimulus_sha256": "d5f5d890cb3828f3c944c31cd971e67964dbdf3e68abc65b64e1eda00e7906fb",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-5348178EF4D6",
+      "stratum": "clean_complex",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-complex",
+      "stimulus_sha256": "bd102e889bcd0b2e3314b70706c3cf6c053492c0bdb1a6c6aa43564f35a947c7",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-556098ADD99B",
+      "stratum": "isolated_BS02",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-complex",
+      "stimulus_sha256": "4bfb91158cd6ccfcc5bb86f45cd5336f33dd2b734f2fcd6c9b18c2ce0508d4b4",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-55B48C7544F6",
+      "stratum": "isolated_BS01",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-complex",
+      "stimulus_sha256": "5b704d0b4cfdce8d9d88efbc161f9564e8812222bfe7bafa98ca46261de7aa22",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-581E1D6A23AA",
+      "stratum": "isolated_BS04",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-complex",
+      "stimulus_sha256": "4dd3983ed989d3e70bf137d9bce34c145012e80c092742f494633d3269fbd5fc",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-58BCA98C2830",
+      "stratum": "isolated_BS01",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-standard",
+      "stimulus_sha256": "9bcde226c49d9aa21377ac03b1c32f72fcc1205c057fd303439920585e778e58",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-58BFB45181E8",
+      "stratum": "isolated_BS01",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-complex",
+      "stimulus_sha256": "4460dbea4112854a7d63026c8b3d8b105f231ed8cb32df76fd54c9cc931e5c77",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-59C94CBFB9CB",
+      "stratum": "isolated_BS03",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-complex",
+      "stimulus_sha256": "f48f171a34a3882fddc60cf5ebf14cef8b8c1ce2be97c652db0d7e5603daaf10",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-5EDE4ED457A1",
+      "stratum": "clean_standard",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-standard",
+      "stimulus_sha256": "3ff95691216371c037057b0259e90d2d5d306729e1fcd94a57013278a9aaa431",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-6075E2886F59",
+      "stratum": "double",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-standard",
+      "stimulus_sha256": "c6615f3e946cb2a5b44389f40e5372161aca31fb114480b6d213d8d50fd007fd",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS02",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-6166371D3BE0",
+      "stratum": "clean_complex",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-complex",
+      "stimulus_sha256": "c8671462855b4709c3b9e21e68a638163da4b2070839ede0e12f3c6e2d1a0a06",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-629A1C1D354D",
+      "stratum": "clean_standard",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-standard",
+      "stimulus_sha256": "2f5e982f4039c21c4400a48c898d8c8e3ee6b96c4d9b51d9bb38ee29c32dc841",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-6378CAB8B415",
+      "stratum": "double",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-complex",
+      "stimulus_sha256": "45a4eb9fefdb7c078f531cddad177b4bb62fde62d95d9b1170c9b4022a486132",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS04",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-67AD45357C84",
+      "stratum": "isolated_BS02",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-complex",
+      "stimulus_sha256": "4d5d7cb86985a254637e6568bba409ed21c7b01b475a356de4e9699a362f90cd",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-68D7BE50BD0C",
+      "stratum": "double",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-standard",
+      "stimulus_sha256": "8a8b35a6d76aee33a698d1630e7847ec450a159a5f55db3f18d410022f7ca923",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-6A8F6C1FFB00",
+      "stratum": "isolated_BS04",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-standard",
+      "stimulus_sha256": "2b7da0a5c4edb163ed0796884ea1a6b4ff2702747701ee2b281bd6ea60c2e862",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-6B35BEB97BD5",
+      "stratum": "double",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-complex",
+      "stimulus_sha256": "cad833dd73b4cb14cb3765ac1bf3ce8f25f09affe7bae6e0b9458320e91b103d",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-6CBD805B3D3F",
+      "stratum": "clean_complex",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-complex",
+      "stimulus_sha256": "4b184ba4c1ac3b8c07b9ffc719a7bdd9a3830212ce4bf0f74d80f6214ec4d423",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-6EE9D2B835AD",
+      "stratum": "isolated_BS01",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-standard",
+      "stimulus_sha256": "bb1b7322404431dffe9c41df82dc83c2c7db5ddbdfc9daf318119f6670a87aac",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-716006B5F48E",
+      "stratum": "multi",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-complex",
+      "stimulus_sha256": "67ae2bf85994ac2c211ea8c4ba6dec5cfdd2ba17d2aed54b62401ce7bd3aef23",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS04",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-716598B92176",
+      "stratum": "isolated_BS04",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-standard",
+      "stimulus_sha256": "b6b7a82512ab7ae547ba5412ab11be36055bd0c6e20214ecd263ba4af604b412",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-73CFED5DA436",
+      "stratum": "isolated_BS03",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-standard",
+      "stimulus_sha256": "c5e00c36d7341dbf6cd227a77b7beeb78e19d789bc3603538014331924dfde3e",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-7965697B937F",
+      "stratum": "double",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-complex",
+      "stimulus_sha256": "c97e310c6077a5378d2857dec2b3730c15a8f13ac8f5f1acd64ca899b52b6dd5",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS03",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-836FBF811927",
+      "stratum": "isolated_BS04",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-standard",
+      "stimulus_sha256": "4ef846e66e9cb026d04bc11806b3321adad664dd242167b2a4b311fc0f5316ec",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-8766F3E499DA",
+      "stratum": "isolated_BS02",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-standard",
+      "stimulus_sha256": "e3bf5731582427d5d17958f8e8170867d271c58ddbda158c627be51a33f0042a",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-910690895D8B",
+      "stratum": "isolated_BS05",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-standard",
+      "stimulus_sha256": "581e93d3cc8704b5013ebcacfda7062caae1796a25418dc9ddc50f057f9d351d",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-9121FDDB8C33",
+      "stratum": "isolated_BS05",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-complex",
+      "stimulus_sha256": "7289a68fcb4de2481e93063a372e0219afc18aed3e16acf03b59ca55a5817e7c",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-9326CFAC6639",
+      "stratum": "multi",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-complex",
+      "stimulus_sha256": "311ff5e739fec183d275cc5690a2aa9c82d141f64ac06ca7b3a7e945ea033670",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02",
+        "BS03",
+        "BS04",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-932B013F80A5",
+      "stratum": "isolated_BS03",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-standard",
+      "stimulus_sha256": "e1fb2ba396e0f31ccf7c613d6fe607a323153df356f7d7b27b8e747e86180b37",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-94982B1E90D9",
+      "stratum": "isolated_BS03",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-standard",
+      "stimulus_sha256": "986e35012ccf481cd3278f807df2ce2b8bc06a7ebdd1cf3c5b6e5751f8f01985",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-94A6D5DE1B6E",
+      "stratum": "isolated_BS02",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-complex",
+      "stimulus_sha256": "9d54a1daf3f6953d13aacf44449156a75bd38f9e295ba2688e4ad6e152d602a2",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-98F29451790C",
+      "stratum": "multi",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-complex",
+      "stimulus_sha256": "84876121cd9187e0795f70d280680fb7a4249653baaad07aeb925faafda07ab4",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-99C478D608BF",
+      "stratum": "double",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-standard",
+      "stimulus_sha256": "9b62c07644657157d877896462f31e69762674cb2c36961bbc9495bf9277bc88",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS03",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-9F7DD8AB8F01",
+      "stratum": "double",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-complex",
+      "stimulus_sha256": "d5610dbce9032b67dd93a1daf94e2aa8d3169fb188599580b1c0bdf0d4c39440",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS04",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-A252C2E8F380",
+      "stratum": "double",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-standard",
+      "stimulus_sha256": "731ff2cb4ce9da7526c3ca0ffc5bfc106c0be612194771250aa6560aa2a892f8",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-A4B4547BDDAC",
+      "stratum": "isolated_BS05",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-complex",
+      "stimulus_sha256": "a5a94b161725668025a8db6f6cdd7edc8d9a0a79304a784e168f93b89c942855",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-A504DCC96D91",
+      "stratum": "double",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-complex",
+      "stimulus_sha256": "b3ff86485179f64058c057e9dbb33b79d275f145cd3d01da6fb61d5e7dc31386",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-A8C05C59D401",
+      "stratum": "isolated_BS05",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-complex",
+      "stimulus_sha256": "c435bf616c5b31ac34eecbabb0f8b44b0da7174a90fb3ff242965b39fc8d2efc",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-B246969F7260",
+      "stratum": "isolated_BS01",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-standard",
+      "stimulus_sha256": "82f611eed31497ea997b62f6a84f4926191ffc9bb5d2e2b2ea1214d8e2a1c340",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-B3FEE9376F58",
+      "stratum": "isolated_BS02",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-standard",
+      "stimulus_sha256": "6db4b80b4da60da74f0953dc2201b8028435291107bfe92b3ae08ffbc26138ef",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-B4963812F17D",
+      "stratum": "isolated_BS01",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-complex",
+      "stimulus_sha256": "68e66d41a463bed01eb16b6cea4c896709dfa14d4bf4ca16fddbedc4883b164f",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-B4A378E87CA8",
+      "stratum": "isolated_BS03",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-standard",
+      "stimulus_sha256": "49b46a8ffdeb984cc0a393bb5ce5882aaa32989c30c42f8486e30a0cca17b572",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-B54C8E715790",
+      "stratum": "clean_standard",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-standard",
+      "stimulus_sha256": "661ef264c916f73d0db4fc0d22c1bd549700e4cc1bea87c5a8568f45381ba0c3",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-B5B6B9B4D240",
+      "stratum": "isolated_BS02",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-standard",
+      "stimulus_sha256": "e4aae04f32902a9c0a1cd62182f09de5119f8abc6073605905d93cddd27c100e",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-B67B613F8AFA",
+      "stratum": "isolated_BS05",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-complex",
+      "stimulus_sha256": "6958390fad2677fdb16f12e2f55831931f3273c654a73b0ef1931c74101a28c2",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-B73B3A6A3CBD",
+      "stratum": "clean_complex",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-complex",
+      "stimulus_sha256": "da292c3899913649ce21752a1af422c6381d9698a13b612e57e0037f92448c1c",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-B81C24F9F18C",
+      "stratum": "isolated_BS01",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-complex",
+      "stimulus_sha256": "b6ae1abd280138d0d53e3481696ba44e4ec1d52990d4a644ea0a157593ef8c21",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-BEFF7C99E3C2",
+      "stratum": "multi",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-standard",
+      "stimulus_sha256": "b13e1abc1a8b20f30b915b61defdc1ab1294f74e35b6ac19e7d3be513fc7a557",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02",
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-C012B883055A",
+      "stratum": "clean_complex",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-complex",
+      "stimulus_sha256": "8aba2b5446a38599b460595710e2676b5cad57e71e91c3b249889425efa06c10",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-C01C8578D46C",
+      "stratum": "isolated_BS04",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-complex",
+      "stimulus_sha256": "e7c0cd988cb5c7a5c254ef56ba619fb81030d147d754ca2c6fee3599afaf217e",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-C3BBB66DC30C",
+      "stratum": "clean_complex",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-complex",
+      "stimulus_sha256": "aecd395340b1d7da596ead629ba2988fb108f87c6c255c70d738f63a9812380f",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-C62E6BEAC79C",
+      "stratum": "clean_standard",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-standard",
+      "stimulus_sha256": "e22fd1d400b93c33fd11b4d261f48eaa9bc531969b3f817bd80d9cef91a346aa",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-C7379A5D1462",
+      "stratum": "isolated_BS01",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-standard",
+      "stimulus_sha256": "696f48277f3a505dd1d89583c083b78a61f19436a1f2db6b26745a76bea6711b",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01"
+      ]
+    },
+    {
+      "case_id": "S-C967A3A5A8B9",
+      "stratum": "multi",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-complex",
+      "stimulus_sha256": "9d2aa606234d715a54fdc6e82887bef5394c2056f13dd896c26f01bd8ce3a33a",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS03",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-CCBEEF68CD20",
+      "stratum": "isolated_BS04",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-complex",
+      "stimulus_sha256": "1d2ef9f77154ad9a218f65c097ee2af2f99ef0d286ec54d0afdf89feda04ce98",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-CF62429AFC30",
+      "stratum": "isolated_BS03",
+      "structural_family": "F01-wholesale",
+      "matched_control_group": "F01-complex",
+      "stimulus_sha256": "40fdab1ddf82f577e03053db5cd0618789d590b1c7da1b8b6418fa3266671a37",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-CFB3D8879A28",
+      "stratum": "clean_standard",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-standard",
+      "stimulus_sha256": "50d1bd8c92f4cbb0c57826309a8ebd3b008a35940e21904d8851ef1883e43cce",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-CFD4682E374C",
+      "stratum": "isolated_BS04",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-complex",
+      "stimulus_sha256": "1aa3128587e837d72929da032528d21980d8ce53b6fb6a6c0b8cd5b7e7c8f220",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-D4C7E8D3DF86",
+      "stratum": "double",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-standard",
+      "stimulus_sha256": "9b620318116ce166e5406fbca3c8399a7b2f62b13d265cbdd4f39bfce52cb3c5",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02",
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-D56C1DDE1466",
+      "stratum": "isolated_BS04",
+      "structural_family": "F02-software",
+      "matched_control_group": "F02-complex",
+      "stimulus_sha256": "e8ad57adc9039572735508bc116cb846f6d1f9fcb9d70d50cbc05f839384fffd",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-DB78CC975EF6",
+      "stratum": "isolated_BS03",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-complex",
+      "stimulus_sha256": "cbe5e883e9a2319bd95d0e453ddbcea5340a60583ed6141b4d825bcad4502e50",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-DC90CC313D68",
+      "stratum": "isolated_BS05",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-standard",
+      "stimulus_sha256": "f09480bd438cbf108bd2bd1fac56d290fb7b957adc4555aa34c52f9ee82f8c33",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-DDFB1437B9AA",
+      "stratum": "clean_complex",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-complex",
+      "stimulus_sha256": "b6bfaa9fba2b0c0216e67696d9b3d278db58c9c2e8079782427805f8faae4fde",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-DEAD9C2DC2BC",
+      "stratum": "isolated_BS05",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-standard",
+      "stimulus_sha256": "b0331c203101a353e973c610a430f7ea85f4c8f513d99fa896f137ec9a763417",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-E4C53611D9E9",
+      "stratum": "isolated_BS02",
+      "structural_family": "F05-renewables",
+      "matched_control_group": "F05-standard",
+      "stimulus_sha256": "6f970620f13e36f721b2306676c678cb341637803d4c05e5311a13f338babf4d",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-E89DC8B3065E",
+      "stratum": "isolated_BS03",
+      "structural_family": "F09-hospitality",
+      "matched_control_group": "F09-complex",
+      "stimulus_sha256": "f23f42ad1d768af5bc8ba5abd566a78cf374e4897c014738276b41ed0baa79a9",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS03"
+      ]
+    },
+    {
+      "case_id": "S-E8B8B1BA70F3",
+      "stratum": "double",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-complex",
+      "stimulus_sha256": "b71f0a8f40f7c207d5196b479ccb683194502699c32efb07d5f778d0d4a160be",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-E9BE7974C3A7",
+      "stratum": "isolated_BS05",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-standard",
+      "stimulus_sha256": "1ad905b3e4be1d4c901a19758cad2db6a40a5b987ae254a526e549eedfc0fda3",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-F0FE3DDC43C8",
+      "stratum": "isolated_BS02",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-complex",
+      "stimulus_sha256": "d6d9405c2fc4968a9190ef707454b3bbb1817129b485d4f4cf326c704a47f60e",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS02"
+      ]
+    },
+    {
+      "case_id": "S-F215BB7E73C4",
+      "stratum": "isolated_BS05",
+      "structural_family": "F10-manufacturing",
+      "matched_control_group": "F10-standard",
+      "stimulus_sha256": "0f5921605c11c0308c70760325916ae74ea84b8fe847e94b68beb4f2b2cd57e6",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "VIOLATED"
+        ]
+      },
+      "reference_codes": [
+        "BS05"
+      ]
+    },
+    {
+      "case_id": "S-F3FCCB7E7B9C",
+      "stratum": "clean_complex",
+      "structural_family": "F04-property",
+      "matched_control_group": "F04-complex",
+      "stimulus_sha256": "068061e40e96fc6039b1ec1fa5e1c9cae4d84e999b9c5835cbac1a26a8ed94f8",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-F52865D9D012",
+      "stratum": "double",
+      "structural_family": "F03-transport",
+      "matched_control_group": "F03-standard",
+      "stimulus_sha256": "2de23969301ed2923d9ab49013aa860010ab8df3cdfcaeb03497f3fa624c462a",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-F70D88B43FD0",
+      "stratum": "multi",
+      "structural_family": "F08-media",
+      "matched_control_group": "F08-complex",
+      "stimulus_sha256": "2cc1ae9ef203d79e2ca2a6852bd5b6177644db484539e0ca26527c8d9fbf1bca",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS01",
+        "BS02",
+        "BS03",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-F8C515DB769D",
+      "stratum": "clean_complex",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-complex",
+      "stimulus_sha256": "e78da733c208f8e71e731ed37c8b7dd4817969689dbfcee4b000cd2b0adefe77",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-F8DC64D7AA50",
+      "stratum": "clean_standard",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-standard",
+      "stimulus_sha256": "1e6d0824ba09657ae5ca6ce245390cb0208f1baab4e50b5d3e024794da77f15d",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": []
+    },
+    {
+      "case_id": "S-FC362C7A90A3",
+      "stratum": "multi",
+      "structural_family": "F07-cooperative",
+      "matched_control_group": "F07-standard",
+      "stimulus_sha256": "c353361345f70740db86bdc17f9b2f1165e0418d1aa363cbab75b1a8dda2b0c9",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "NOT_APPLICABLE",
+          "NOT_ASSESSED"
+        ]
+      },
+      "reference_codes": [
+        "BS02",
+        "BS03",
+        "BS04"
+      ]
+    },
+    {
+      "case_id": "S-FEF62A992B65",
+      "stratum": "double",
+      "structural_family": "F06-medical",
+      "matched_control_group": "F06-complex",
+      "stimulus_sha256": "747428bd93d74f9deadf42296db53bb3198da2080fece491cc270a3132ff3f1a",
+      "memberships": {
+        "BS01": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS02": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS03": [
+          "APPLICABLE",
+          "PASS"
+        ],
+        "BS04": [
+          "APPLICABLE",
+          "VIOLATED"
+        ],
+        "BS05": [
+          "APPLICABLE",
+          "PASS"
+        ]
+      },
+      "reference_codes": [
+        "BS02",
+        "BS04"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "study_id": "CSFP-02",
+  "case_id": "",
+  "rule": "",
+  "table_sha256": "",
+  "canonical_rule_sha256": "",
+  "pass_1_assessment_sha256": "",
+  "pass_2_assessment_sha256": "",
+  "adjudicator_id": "",
+  "adjudicator_exposure": "",
+  "decision": "PENDING",
+  "evidence": [],
+  "rationale": "",
+  "timestamp_utc": ""
+}

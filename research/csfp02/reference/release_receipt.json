@@ -1,0 +1,13 @@
+{
+  "study_id": "CSFP-02",
+  "status": "RELEASED",
+  "accepted_lock_sha256": "6f20b95c0376be172799137debc2abdc7eb9246f893be8058fd65684be331aac",
+  "reference_manifest_sha256": "02b7715df8c8d50394edcfbf12fe44eaffc52a82bc00ded92d8692a86bddd51a",
+  "validator_assessments": 1000,
+  "reference_memberships": 500,
+  "unresolved_disagreements": 0,
+  "owner_acceptance_date": "2026-12-11",
+  "owner_acceptance_timestamp": "NOT_SUPPLIED_DATE_ONLY",
+  "execution_authorized": false,
+  "note": "Reference release and offline preparation accepted; experimental execution remains HOLD."
+}
