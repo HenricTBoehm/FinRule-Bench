@@ -1,6 +1,9 @@
 """Offline-only validation: tiny fabricated control records; no study inputs."""
 import io
 import json
+import multiprocessing
+import os
+import shutil
 from pathlib import Path
 import tempfile
 import unittest
@@ -53,6 +56,11 @@ class Tests(unittest.TestCase):
         self.temp=tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.d=Path(self.temp.name)
+        self.home=self.d/"canonical-home"
+        self.home.mkdir(mode=0o700)
+        home_patch=patch.object(x,"private_home",return_value=self.home)
+        home_patch.start()
+        self.addCleanup(home_patch.stop)
         self.zip=self.d/"fiction.zip"
         self.h=fixture_pack(self.zip)
         self.data,self.items=x.load_package(self.zip,self.h,count=2)
@@ -185,12 +193,21 @@ class Tests(unittest.TestCase):
         s=self.execute(lambda *_:("RECEIVED",401,b'{}',"fake",10))
         self.assertEqual(s["unattempted"],1)
         self.assertEqual(s["result_counts"]["HTTP_ERROR"],1)
-        self.assertEqual(self.execute(self.accept)["result_counts"]["HTTP_ERROR"],1)
+        with self.assertRaisesRegex(x.Refusal,"persistent systemic stop"):
+            self.execute(lambda *a:self.fail("systemic stop repeated"))
     def test_systemic_config_rejection_stops(self):
         for code in (400,422):
             self.root=self.d/f"lane-{code}"
+            pack=self.d/f"fixture-{code}.zip"
+            self.h=fixture_pack(pack,change=lambda d:d.update({"INSTRUCTIONS.md":str(code).encode()}))
+            data,items=x.load_package(pack,self.h,count=2)
+            self.plan,self.requests=x.make_plan("01",self.h,data,items)
+            self.approval=authorization(self.plan)
             stats=self.execute(lambda *_:("RECEIVED",code,b"{}","fixture",1))
             self.assertEqual(stats["unattempted"],1)
+            self.assertEqual(stats["technical_intake"],"HOLD_SYSTEMIC")
+            with self.assertRaisesRegex(x.Refusal,"persistent systemic stop"):
+                self.execute(lambda *a:self.fail("config rejection repeated"))
     def test_snapshot_mismatch_and_metadata(self):
         raw=provider(self.item,model="incorrect-model",id="response-fixture",
                      usage={"input_tokens":10,"output_tokens":3,"total_tokens":13,
@@ -202,7 +219,7 @@ class Tests(unittest.TestCase):
         event=x.decode((self.root/"events"/"000002.json").read_bytes())
         self.assertEqual(event["provider_response_id"],"response-fixture")
         self.assertEqual(event["returned_model"],"incorrect-model")
-        with self.assertRaisesRegex(x.Refusal,"snapshot mismatch"):
+        with self.assertRaisesRegex(x.Refusal,"persistent systemic stop"):
             self.execute(lambda *args:self.fail("must not continue on mismatch"))
         self.assertEqual(event["usage"],{"input_tokens":10,"output_tokens":3,"total_tokens":13,
                                           "reasoning_tokens":1,"cached_input_tokens":2})
@@ -228,6 +245,117 @@ class Tests(unittest.TestCase):
             self.assertIn(f"assessments/{self.cid}.json",z.namelist())
         with self.assertRaisesRegex(x.Refusal,"no retry"):
             self.execute(lambda *a:self.fail("interrupted assessment reissued"))
+    def registry(self):
+        return self.home/".csfp02-diagnostic-state-v1"/self.h
+    def test_reported_config_drift_stops_persistently(self):
+        raw=provider(self.item,reasoning={"effort":"high"})
+        s=self.execute(lambda *_:("RECEIVED",200,raw,"fixture",2))
+        self.assertEqual(s["result_counts"]["CONFIG_MISMATCH"],1)
+        self.assertEqual(s["technical_intake"],"HOLD_SYSTEMIC")
+        with self.assertRaisesRegex(x.Refusal,"persistent systemic stop"):
+            self.execute(lambda *args:self.fail("must not proceed with wrong config"))
+    def test_ledger_alone_proves_systemic_stop(self):
+        self.execute(lambda *_:("RECEIVED",429,b"{}","fixture",2))
+        (self.registry()/"systemic-stop.json").unlink()
+        with self.assertRaisesRegex(x.Refusal,"persistent systemic stop in run ledger"):
+            self.execute(lambda *args:self.fail("committed systemic stop cleared on restart"))
+    def test_external_stop_survives_interruption_before_finished_commit(self):
+        original=x.Ledger.append
+        with patch.object(x.Ledger,"append",autospec=True) as update:
+            def intentional_interrupt(self,cid,event,**kwargs):
+                if event=="FINISHED":
+                    raise KeyboardInterrupt
+                return original(self,cid,event,**kwargs)
+            update.side_effect=intentional_interrupt
+            with self.assertRaises(KeyboardInterrupt):
+                self.execute(lambda *_:("RECEIVED",403,b"{}","fixture",2))
+        self.assertTrue((self.registry()/"systemic-stop.json").is_file())
+        with self.assertRaisesRegex(x.Refusal,"persistent systemic stop"):
+            self.execute(lambda *args:self.fail("must not proceed after stop marker"))
+    def test_registry_charges_before_every_post(self):
+        def check(method,endpoint,wire):
+            idx=len(list(self.registry().glob("*.reservation.json")))
+            self.assertTrue((self.registry()/"authorization-consumed.json").is_file())
+            rec=x.decode((self.registry()/f"{idx:06}.reservation.json").read_bytes())
+            self.assertEqual(rec["request_sha256"],x.sha(wire))
+            self.assertEqual(rec["reserved_microusd"],145920)
+            return self.accept(method,endpoint,wire)
+        s=self.execute(check)
+        self.assertEqual(s["registry_reserved_microusd"],291840)
+        self.assertEqual(self.plan["lane_cap_microusd"],14592000)
+    def test_retarget_after_claim_before_transport(self):
+        original=x.Consumption.reserve
+        def stop(*a,**k):
+            raise KeyboardInterrupt
+        with patch.object(x.Consumption,"reserve",new=stop):
+            with self.assertRaises(KeyboardInterrupt):
+                self.execute(lambda *a:self.fail("POST should not occur prior to reservation"))
+        initial=self.root
+        self.root=self.d/"other-target"
+        with self.assertRaisesRegex(x.Refusal,"already consumed"):
+            self.execute(lambda *a:self.fail("retargeted run sent"))
+        self.root=initial
+        self.assertEqual(self.execute(self.accept)["result_counts"]["INTERRUPTED_NO_RETRY"],1)
+    def test_retarget_deleted_original_and_cross_lane(self):
+        self.execute(self.accept)
+        shutil.rmtree(self.root)
+        with self.assertRaisesRegex(x.Refusal,"already consumed"):
+            self.execute(lambda *a:self.fail("recreated directory sent"))
+        plan,_=x.make_plan("02",self.h,self.data,self.items)
+        approval=authorization(plan)
+        with self.assertRaisesRegex(x.Refusal,"already consumed"):
+            x.run_jobs(self.d/"other-lane",plan,self.requests,self.items,approval,x.sha(approval),
+                       transport=lambda *a:self.fail("lane relabel sent"))
+    def test_hiding_events_but_retaining_registry_fails(self):
+        self.execute(self.accept)
+        for directory in ("events","bodies","assessments"):
+            for p in (self.root/directory).iterdir():
+                p.unlink()
+        with self.assertRaisesRegex(x.Refusal,"no matching run attempt"):
+            self.execute(lambda *a:self.fail("ledger rollback sent"))
+    def test_lost_registry_with_intact_ledger_fails(self):
+        self.execute(self.accept)
+        shutil.rmtree(self.registry())
+        with self.assertRaisesRegex(x.Refusal,"missing consumption record"):
+            self.execute(lambda *a:self.fail("recreated registry sent"))
+    def test_default_registry_ignores_environment_home(self):
+        import pwd
+        with patch.object(x,"private_home",new=lambda: Path(pwd.getpwuid(os.getuid()).pw_dir)):
+            with patch.dict(os.environ,{"HOME":str(self.d),"XDG_STATE_HOME":str(self.d)}):
+                self.assertEqual(x.private_home(),Path(pwd.getpwuid(os.getuid()).pw_dir))
+                self.assertNotEqual(x.private_home(),self.d)
+    def test_process_race_different_output_dirs_cannot_double_dispatch(self):
+        ctx=multiprocessing.get_context("fork")
+        sending=ctx.Event()
+        release=ctx.Event()
+        result=ctx.Queue()
+        def network(method,endpoint,wire):
+            sending.set()
+            if not release.wait(5):
+                raise AssertionError("race test timed out")
+            return self.accept(method,endpoint,wire)
+        def first():
+            try:
+                result.put(self.execute(network)["attempted"])
+            except BaseException as e:
+                result.put(repr(e))
+        child=ctx.Process(target=first)
+        child.start()
+        try:
+            self.assertTrue(sending.wait(5))
+            self.root=self.d/"other-output"
+            with self.assertRaises(BlockingIOError):
+                self.execute(lambda *a:self.fail("simultaneous POST"))
+            self.assertFalse(self.root.exists())
+        finally:
+            release.set()
+            child.join(5)
+            if child.is_alive():
+                child.kill()
+                child.join()
+        self.assertEqual(result.get(timeout=2),2)
+        with self.assertRaisesRegex(x.Refusal,"already consumed"):
+            self.execute(lambda *a:self.fail("racer retargeted after lock release"))
     def test_ledger_tamper(self):
         self.execute(self.accept)
         p=self.root/"events"/"000001.json"
@@ -245,8 +373,9 @@ class Tests(unittest.TestCase):
     def test_refuse_lane_reuse(self):
         self.execute(self.accept)
         plan,_=x.make_plan("02",self.h,self.data,self.items)
+        approval=authorization(plan)
         with self.assertRaisesRegex(x.Refusal,"existing run"):
-            x.run_jobs(self.root,plan,self.requests,self.items,self.approval,x.sha(self.approval),
+            x.run_jobs(self.root,plan,self.requests,self.items,approval,x.sha(approval),
                        transport=lambda *a:self.fail("lane reused"))
     def test_availability_is_metadata_only(self):
         with patch.object(x,"http",return_value=("RECEIVED",200,x.encode({"id":x.MODEL}),"fake",0)) as h, \

@@ -58,7 +58,7 @@ provided; do not create one to bypass HOLD. Required owner record fields:
 ```json
 {
   "decision": "AUTHORIZE_DIAGNOSTIC_FIRST_PASS",
-  "protocol": "CSFP-02-DIAG-API-v0.1",
+  "protocol": "CSFP-02-DIAG-API-v0.2",
   "stage": "first",
   "lane": "01",
   "scientific_owner": "<verified scientific owner>",
@@ -100,3 +100,11 @@ technical gaps and schema-valid assessments are not scientific acceptance.
 Send the ZIP only to the scientific coordinator via a private custody
 channel. Maintain one run directory and one job count per lane, with no
 manual retries or writes into the archive. Keep the second selection sealed.
+
+## Release operations
+
+This runbook supersedes the first draft. Do not execute v0.1 or repurpose its plans or approval format. Obtain the actual source revision and private hashes from the scientific coordinator separately. Verify your Git worktree is clean before any fast-forward. Use a separate source copy and working directory for each lane; only the assigned ZIP and exact lane-specific authorization may be present.
+
+For live use (not authorized here), dedicate one Debian account with persistent local storage, one output directory and one provider project/key to each lane. The authorization registry is anchored under the account home from the passwd database, not the current directory or `HOME` override. Do not delete, restore, move, or reset the state directory and run directory while a run may still be opened. Back them up together as evidence, not as a way to restart a spent authorization. Do not run the same lane from another host or account. The registry does not provide global cross-host exclusion and cannot protect against deliberate privileged rollback. Record the single authorized account/host and release lane externally. If state is missing, corrupt, or mismatched, hold and preserve it; never make a replacement run directory or reset state to force a continuation.
+
+A systemic API error, including configuration/authentication/model/rate/budget rejection, or a wrong returned snapshot, quarantines that authorization persistently. Reinvocation is not a reset. Stop and hand the available partial ZIP and ledger to the coordinator. Resume only after an ordinary interruption with intact state and no systemic latch, in the identical directory, for never-started jobs only. No human or API request is a workaround for uncertain or spent attempts.

@@ -7,6 +7,8 @@ import hashlib
 import http.client
 import json
 import os
+import pwd
+import secrets
 from pathlib import Path
 import re
 import stat
@@ -14,7 +16,7 @@ import tempfile
 import time
 import zipfile
 
-VERSION = "CSFP-02-DIAG-API-v0.1"
+VERSION = "CSFP-02-DIAG-API-v0.2"
 BASE = {"INSTRUCTIONS.md", "frozen_rules.md", "blank_assessment.json"}
 CASE = re.compile(r"responses/([0-9a-f]{24})\.json")
 HEX = re.compile(r"[0-9a-f]{64}")
@@ -30,6 +32,13 @@ CONFIG = {"model": MODEL, "reasoning": {"effort":"low"}, "max_output_tokens":409
           "truncation":"disabled"}
 MAX_PAYLOAD = 32768
 MAX_REPLY = 4 * 1024 * 1024
+# Local reservation accounting only. UTF-8 bytes + framing are a conservative
+# planning proxy, not an API tokenizer proof or a provider billing cap.
+INPUT_ALLOWANCE = MAX_PAYLOAD + 1024
+RESERVATION_MICROUSD = (INPUT_ALLOWANCE * 250 + CONFIG["max_output_tokens"] * 1500 + 99) // 100
+LANE_CAP_MICROUSD = 100 * RESERVATION_MICROUSD
+TERMINAL_HTTP = {400,401,402,403,404,405,406,409,413,415,422,429,451}
+TERMINAL_RESULTS = {"MODEL_MISMATCH","CONFIG_MISMATCH"}
 TIMEOUT = 180
 FRAMING = """
 API transport framing (not an additional diagnostic definition):
@@ -154,6 +163,8 @@ def make_plan(lane, package_sha, data, items):
             "members_sha256":{n:sha(b) for n,b in sorted(data.items())},
             "config":CONFIG,"format_sha256":sha(encode(FORMAT)),"timeout_seconds":TIMEOUT,
             "max_payload_bytes":MAX_PAYLOAD,"max_reply_bytes":MAX_REPLY,
+            "planning_input_allowance":INPUT_ALLOWANCE,
+            "reservation_microusd_per_attempt":RESERVATION_MICROUSD,"lane_cap_microusd":LANE_CAP_MICROUSD,
             "client_sha256":sha(Path(__file__).read_bytes()),
             "jobs":[{"response_id":cid,"request_sha256":sha(w),"request_bytes":len(w)}
                     for cid,w in sorted(requests.items())]}
@@ -198,14 +209,31 @@ def response_fields(value, item):
         require(any(cell["quote"] in source for source in sources),"quote absent from authorized sources")
     return ls, {k:"Citation: "+ev[k]["quote"]+"\nRelevance: "+ev[k]["reason"] for k in ls}, value["disputed"]
 
+def reported_mismatch(envelope):
+    require(type(envelope) is dict, "malformed provider envelope")
+    if envelope.get("model") != MODEL:
+        return "MODEL_MISMATCH"
+    for field in ("tools","store","truncation","max_output_tokens"):
+        if envelope.get(field) is not None and envelope[field] != CONFIG[field]:
+            return "CONFIG_MISMATCH"
+    reasoning = envelope.get("reasoning")
+    if reasoning is not None and (
+        type(reasoning) is not dict or reasoning.get("effort") not in (None,CONFIG["reasoning"]["effort"])
+    ):
+        return "CONFIG_MISMATCH"
+    # Responses may report default routing under the equivalent "standard" tier.
+    if envelope.get("service_tier") not in (None,"default","standard"):
+        return "CONFIG_MISMATCH"
+    return None
+
 def classify(raw, status, item, when, reviewer_id):
     if status != 200:
         return "HTTP_ERROR", None
     try:
         envelope = decode(raw)
-        require(type(envelope) is dict, "malformed provider envelope")
-        if envelope.get("model") != MODEL:
-            return "MODEL_MISMATCH", None
+        mismatch = reported_mismatch(envelope)
+        if mismatch is not None:
+            return mismatch, None
         if envelope.get("status") != "completed":
             return "INCOMPLETE_OR_FAILED", None
         chunks = []
@@ -268,7 +296,7 @@ EVENT = re.compile(r"[0-9]{6}\.json")
 ROOT_NAMES = {"run.json","plan.json","owner-approval.json","events","bodies","assessments",".lock"}
 REPLY_STATUSES = {"SCHEMA_VALID_ONLY","REFUSED","INVALID","INCOMPLETE_OR_FAILED","HTTP_ERROR",
                   "TRANSPORT_ERROR","PARTIAL_TRANSPORT","PARTIAL_INTERRUPTED","OVERSIZE",
-                  "INTERRUPTED_NO_RETRY","MODEL_MISMATCH"}
+                  "INTERRUPTED_NO_RETRY","MODEL_MISMATCH","CONFIG_MISMATCH"}
 
 def lock(root, exclusive):
     fd = os.open(root / ".lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
@@ -294,11 +322,16 @@ def initialize(root, plan, approval, approval_sha):
                   "scientific_status":"NOT_ACCEPTED; technical transport only"}
         present = {p.name for p in root.iterdir()} - {".lock"}
         if not present:
+            wanted["run_id"] = secrets.token_hex(32)
             for d in ("events","bodies","assessments"):
                 (root/d).mkdir(mode=0o700)
             for n,b in {"run.json":encode(wanted),"plan.json":encode(plan),"owner-approval.json":approval}.items():
                 write_once(root/n,b)
         else:
+            saved = decode(exactfile(root/"run.json"))
+            require(type(saved) is dict and type(saved.get("run_id")) is str and
+                    bool(HEX.fullmatch(saved["run_id"])),"missing immutable run identity")
+            wanted["run_id"] = saved["run_id"]
             require(exactfile(root/"run.json")==encode(wanted) and exactfile(root/"plan.json")==encode(plan)
                     and exactfile(root/"owner-approval.json")==approval,"existing run has different bindings")
         return fd, wanted
@@ -306,13 +339,128 @@ def initialize(root, plan, approval, approval_sha):
         os.close(fd)
         raise
 
+def private_home():
+    # Ignore HOME and XDG settings so process environment cannot redirect state.
+    return Path(pwd.getpwuid(os.getuid()).pw_dir)
+
+def sync_dir(path):
+    fd = os.open(path, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+
+def private_state_dir(path):
+    try:
+        path.mkdir(mode=0o700)
+    except FileExistsError:
+        pass
+    st = path.lstat()
+    require(stat.S_ISDIR(st.st_mode) and st.st_uid == os.getuid() and stat.S_IMODE(st.st_mode)==0o700,
+            "durable registry directory not private, owner-owned or regular")
+    sync_dir(path.parent)
+
+class Consumption:
+    """One packet per real OS account/registry; durable reservation before each POST."""
+    def __init__(self, plan):
+        home=private_home()
+        require(home.is_absolute() and home.is_dir() and home.resolve()==home,
+                "canonical account home unavailable")
+        base=home/".csfp02-diagnostic-state-v1"
+        private_state_dir(base)
+        # Bind immutable packet identity across both lane switches AND runner revisions.
+        require(bool(HEX.fullmatch(plan["package_sha256"])),"invalid packet identity")
+        self.directory=base/plan["package_sha256"]
+        private_state_dir(self.directory)
+        self.fd=lock(self.directory, True)
+        self.plan=plan
+
+    def close(self):
+        os.close(self.fd)
+
+    def bind(self, root, run, ledger):
+        st = root.stat()
+        claim = {"protocol":VERSION,"real_uid":os.getuid(),"canonical_run_path":str(root),
+                 "run_dev":st.st_dev,"run_ino":st.st_ino,"run_id":run["run_id"],
+                 "lane":run["lane"],"package_sha256":run["package_sha256"],
+                 "plan_sha256":run["plan_sha256"],"owner_approval_sha256":run["owner_approval_sha256"],
+                 "client_sha256":self.plan["client_sha256"],"model":MODEL,
+                 "reservation_microusd_per_attempt":RESERVATION_MICROUSD,"lane_cap_microusd":LANE_CAP_MICROUSD}
+        path=self.directory/"authorization-consumed.json"
+        witness=root/"consumption-anchor.json"
+        if path.exists():
+            require(exactfile(path)==encode(claim),"packet authorization already consumed by a different run")
+        else:
+            require(not ledger.states and not witness.exists() and
+                    set(x.name for x in self.directory.iterdir())=={".lock"},
+                    "missing consumption record for a previously bound packet; no POST")
+            write_once(path, encode(claim))
+        bound=encode({"run_id":run["run_id"],"claim_sha256":sha(encode(claim))})
+        if witness.exists():
+            require(exactfile(witness)==bound,"run consumption witness mismatch")
+        else:
+            require(not ledger.states,"missing run consumption witness; no POST")
+            write_once(witness,bound)
+        ledger.manifest[witness.name]=sha(bound)
+        self.claim=claim
+        self.reservations={}
+        for p in sorted(self.directory.iterdir()):
+            n=p.name
+            if n in (".lock","authorization-consumed.json","systemic-stop.json"):
+                continue
+            require(re.fullmatch(r"[0-9]{6}\.reservation\.json",n),"unexpected durable registry entry")
+            i=len(self.reservations)
+            require(n == self.filename(i) and i < len(ledger.jobs),"broken durable reservation sequence")
+            cid=list(ledger.jobs)[i]
+            require(exactfile(p)==encode(self.reservation(cid,ledger.jobs[cid])),
+                    "reservation identity or binding mismatch")
+            self.reservations[cid]=i
+        require(set(self.reservations) <= set(ledger.states),
+                "durable reservation has no matching run attempt (possible ledger rollback)")
+        missing=set(ledger.states)-set(self.reservations)
+        require(not missing or len(missing)==1 and
+                list(ledger.states)[-1] in missing and ledger.states[list(ledger.states)[-1]]=="STARTED",
+                "run ledger and durable attempt reservations disagree")
+        marker=self.directory/"systemic-stop.json"
+        if marker.exists():
+            stop=decode(exactfile(marker))
+            require(stop.get("claim_sha256")==sha(encode(self.claim)) and
+                    stop.get("response_id") in self.reservations,
+                    "systemic-stop registry binding mismatch")
+            raise Refusal("persistent systemic stop; preserve and archive, no further POST")
+        require(not ledger.systemic, "persistent systemic stop in run ledger; no further POST")
+        return self
+
+    @staticmethod
+    def filename(i):
+        return f"{i+1:06}.reservation.json"
+
+    def reservation(self,cid,job):
+        return {"claim_sha256":sha(encode(self.claim)),"response_id":cid,
+                "request_sha256":job["request_sha256"],"reserved_microusd":RESERVATION_MICROUSD}
+
+    def reserve(self,cid,job):
+        require(cid not in self.reservations,"diagnostic attempt already reserved; no retry")
+        i=len(self.reservations)
+        require((i+1)*RESERVATION_MICROUSD<=LANE_CAP_MICROUSD,"local nonrefundable reservation cap")
+        write_once(self.directory/self.filename(i),encode(self.reservation(cid,job)))
+        self.reservations[cid]=i
+
+    def stop(self,cid,state,http_status):
+        require(cid in self.reservations,"systemic stop missing attempt reservation")
+        write_once(self.directory/"systemic-stop.json", encode({
+            "claim_sha256":sha(encode(self.claim)),"response_id":cid,
+            "result":state,"http_status":http_status,"detected_at_utc":utc()}))
+
 def file_manifest(root):
-    require({p.name for p in root.iterdir()} == ROOT_NAMES,"unexpected or missing run artifacts")
+    names={p.name for p in root.iterdir()}
+    require(names in (ROOT_NAMES,ROOT_NAMES|{"consumption-anchor.json"}),"unexpected or missing run artifacts")
     for d in ("events","bodies","assessments"):
         require((root/d).is_dir() and not (root/d).is_symlink(),"invalid run subdirectory")
     limits = {"events":EVENT,"bodies":re.compile(r"[0-9a-f]{24}\.body"),
               "assessments":re.compile(r"[0-9a-f]{24}\.json")}
-    out = {n:sha(exactfile(root/n)) for n in ("run.json","plan.json","owner-approval.json")}
+    out = {n:sha(exactfile(root/n)) for n in
+           ("run.json","plan.json","owner-approval.json","consumption-anchor.json") if n in names}
     for d,pattern in limits.items():
         for p in (root/d).iterdir():
             # A crash while preparing a write can leave temps. Fail closed: never reissue requests.
@@ -329,6 +477,7 @@ class Ledger:
         self.previous = None
         self.states = {}
         self.finished = {}
+        self.systemic = []
         self.jobs = {x["response_id"]:x for x in plan["jobs"]}
         keys = sorted(k for k in self.manifest if k.startswith("events/"))
         for k in keys:
@@ -352,8 +501,8 @@ class Ledger:
         require(cid in self.jobs and ev["request_sha256"] == self.jobs[cid]["request_sha256"],
                 "ledger job identity/hash mismatch")
         if ev["event"] == "STARTED":
-            require(cid not in self.states and cid == list(self.jobs)[len(self.states)],
-                    "duplicate or out-of-order attempted job")
+            require(not self.systemic and cid not in self.states and cid == list(self.jobs)[len(self.states)],
+                    "duplicate, out-of-order or post-stop attempted job")
             self.states[cid] = "STARTED"
             return
         require(ev["event"] == "FINISHED" and self.states.get(cid) == "STARTED"
@@ -365,6 +514,8 @@ class Ledger:
         require(bool(ev["assessment_sha256"]) == (ev["result"] == "SCHEMA_VALID_ONLY"),
                 "assessment artifact/status mismatch")
         self.states[cid] = self.finished[cid] = ev["result"]
+        if ev["http_status"] in TERMINAL_HTTP or ev["result"] in TERMINAL_RESULTS:
+            self.systemic.append(ev["result"])
 
     def append(self,cid,event,**kwargs):
         ev = dict(kwargs,event=event,response_id=cid,sequence=self.n+1,
@@ -400,42 +551,59 @@ def provider_metadata(raw):
         return dict(provider_response_id=None,returned_model=None,usage=None)
 
 def run_jobs(root, plan, requests, items, approval, approval_sha, transport=http):
-    fd, run = initialize(root,plan,approval,approval_sha)
+    approved(approval,approval_sha,plan)
+    root=root.resolve()
+    state_root=private_home()/".csfp02-diagnostic-state-v1"
+    require(root != state_root and state_root not in root.parents,
+            "output directory cannot be in the authorization registry")
+    consumption=Consumption(plan)
     try:
-        ledger = Ledger(root,plan)
-        require("MODEL_MISMATCH" not in ledger.finished.values(),
-                "prior snapshot mismatch; lane blocked pending scientific-owner review")
-        for cid,state in list(ledger.states.items()):
-            if state == "STARTED":
-                # Never POST again. A body can have been received before an interrupt.
-                require(f"assessments/{cid}.json" not in ledger.manifest,
-                        "interrupted during assessment publication; preserve and inspect; no retry")
-                ledger.append(cid,"FINISHED",result="INTERRUPTED_NO_RETRY",
-                              raw_sha256=ledger.manifest.get(f"bodies/{cid}.body"),
-                              assessment_sha256=None,http_status=None,provider_request_id=None,
-                              elapsed_ns=None,provider_response_id=None,returned_model=None,usage=None)
-        for cid in sorted(requests):
-            if cid in ledger.states:
-                continue
-            wire = requests[cid]
-            require(sha(wire)==ledger.jobs[cid]["request_sha256"],"in-memory request hash mismatch")
-            ledger.append(cid,"STARTED")
-            state, http_status, raw, request_id, ns = transport("POST","/v1/responses",wire)
-            raw_sha = ledger.save(f"bodies/{cid}.body",raw) if raw is not None else None
-            assessment_sha = None
-            if state == "RECEIVED":
-                state, a = classify(raw,http_status,items[cid],utc(),run["assessor_id"])
+        fd, run = initialize(root,plan,approval,approval_sha)
+        try:
+            ledger = Ledger(root,plan)
+            consumption.bind(root,run,ledger)
+            for cid,state in list(ledger.states.items()):
+                if state == "STARTED":
+                    # Never POST again. A body can have been received before an interrupt.
+                    require(f"assessments/{cid}.json" not in ledger.manifest,
+                            "interrupted during assessment publication; preserve and inspect; no retry")
+                    if cid not in consumption.reservations:
+                        # Previous process stopped between STARTED and reservation;
+                        # reserve non-refundably and record an interrupted attempt anyway.
+                        consumption.reserve(cid,ledger.jobs[cid])
+                    ledger.append(cid,"FINISHED",result="INTERRUPTED_NO_RETRY",
+                                  raw_sha256=ledger.manifest.get(f"bodies/{cid}.body"),
+                                  assessment_sha256=None,http_status=None,provider_request_id=None,
+                                  elapsed_ns=None,provider_response_id=None,returned_model=None,usage=None)
+            for cid in sorted(requests):
+                if cid in ledger.states:
+                    continue
+                wire = requests[cid]
+                require(sha(wire)==ledger.jobs[cid]["request_sha256"],"in-memory request hash mismatch")
+                ledger.append(cid,"STARTED")
+                consumption.reserve(cid,ledger.jobs[cid])
+                state, http_status, raw, request_id, ns = transport("POST","/v1/responses",wire)
+                # Record systemic stops as soon as known, before staging other outputs.
+                a=None
+                if state == "RECEIVED":
+                    state,a = classify(raw,http_status,items[cid],utc(),run["assessor_id"])
+                terminal=http_status in TERMINAL_HTTP or state in TERMINAL_RESULTS
+                if terminal:
+                    consumption.stop(cid,state,http_status)
+                raw_sha = ledger.save(f"bodies/{cid}.body",raw) if raw is not None else None
+                assessment_sha = None
                 if a is not None:
-                    assessment_sha = ledger.save(f"assessments/{cid}.json",encode(a))
-            ledger.append(cid,"FINISHED",result=state,raw_sha256=raw_sha,assessment_sha256=assessment_sha,
-                          http_status=http_status,provider_request_id=request_id,elapsed_ns=ns,
-                          **provider_metadata(raw))
-            if http_status in (400,401,403,404,422,429) or state in ("MODEL_MISMATCH","PARTIAL_INTERRUPTED"):
-                # Stop on systemic config/auth/model/rate errors, or user interruption.
-                break
-        return summarize(ledger)
+                    assessment_sha=ledger.save(f"assessments/{cid}.json",encode(a))
+                ledger.append(cid,"FINISHED",result=state,raw_sha256=raw_sha,assessment_sha256=assessment_sha,
+                              http_status=http_status,provider_request_id=request_id,elapsed_ns=ns,
+                              **provider_metadata(raw))
+                if terminal or state=="PARTIAL_INTERRUPTED":
+                    break
+            return {**summarize(ledger),"registry_reserved_microusd":len(consumption.reservations)*RESERVATION_MICROUSD}
+        finally:
+            os.close(fd)
     finally:
-        os.close(fd)
+        consumption.close()
 
 def summarize(ledger):
     c = {k:0 for k in sorted(REPLY_STATUSES)}
@@ -444,7 +612,11 @@ def summarize(ledger):
     return {"assigned":len(ledger.jobs),"attempted":len(ledger.states),
             "unattempted":len(ledger.jobs)-len(ledger.states),"unclosed_started":sum(
                 v=="STARTED" for v in ledger.states.values()),"result_counts":c,
-            "technical_intake":"COMPLETE" if c["SCHEMA_VALID_ONLY"] == len(ledger.jobs) else "HOLD_PARTIAL_OR_GAPS",
+            "technical_intake":"HOLD_SYSTEMIC" if ledger.systemic else
+            ("COMPLETE" if c["SCHEMA_VALID_ONLY"] == len(ledger.jobs) else "HOLD_PARTIAL_OR_GAPS"),
+            "systemic_stops":ledger.systemic,
+            "nominal_ledger_attempt_cost_microusd":len(ledger.states)*RESERVATION_MICROUSD,
+            "local_cap_microusd":LANE_CAP_MICROUSD,
             "scientific_acceptance":"HOLD"}
 
 def archive(root,dest):
@@ -528,6 +700,8 @@ def main(argv=None):
                 sizes = [len(w) for w in requests.values()]
                 result = {"lane":a.lane,"jobs":len(sizes),"package_sha256":a.sha256,"plan_sha256":sha(b),
                           "request_utf8_bytes":{"min":min(sizes),"max":max(sizes),"sum":sum(sizes)},
+                          "local_cap_microusd":LANE_CAP_MICROUSD,
+                          "reservation_microusd_per_attempt":RESERVATION_MICROUSD,
                           "inference_requests":0,"status":"OFFLINE PASS; execution HOLD without owner approval"}
             else:
                 require(exactfile(a.plan)==b,"plan differs from regenerated frozen plan")

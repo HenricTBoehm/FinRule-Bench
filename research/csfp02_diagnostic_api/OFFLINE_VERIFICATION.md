@@ -1,7 +1,7 @@
 # Offline verification
 
 Debian 13, Python 3.12.16; command: `python3 -B -m unittest -v test_diagnostic_client.py`.
-**22/22 synthetic tests passed**. No real model requests or provider metadata queries.
+Run the test suite from the checked-out, approved source and retain its output. Do not query the provider for offline verification.
 
 Synthetic tests cover exact case-payload allowlisting and absence of extraneous
 fields, hash and CRC failure, archive inventory and path rejection, preserved
