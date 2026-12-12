@@ -9,7 +9,8 @@ identity and parser outputs, diagnostic schema/quote validation and explicit
 unknown/disputed handling, invalid output without repair, approval mismatch and
 offline CLI no-network behavior, wrong returned snapshot, system errors,
 interruption, no replay of started work, raw/ledger tampering, lane reuse
-rejection and byte-reproducible return ZIPs. See the delivered test log.
+rejection, direct transport construction/response handling with a mocked
+HTTPSConnection, and byte-reproducible return ZIPs. See the delivered test log.
 
 The two original first-stage ZIPs were separately checked as deployment inputs,
 not used as inference fixtures. Their SHA-256 and CRC checks passed; each had

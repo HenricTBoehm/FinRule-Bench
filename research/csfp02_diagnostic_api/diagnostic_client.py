@@ -4,7 +4,7 @@ import argparse
 import datetime as dt
 import fcntl
 import hashlib
-import http.client
+import http.client as http_client
 import json
 import os
 import pwd
@@ -262,7 +262,7 @@ def classify(raw, status, item, when, reviewer_id):
 def http(method, endpoint, body=None):
     key = os.environ.get("OPENAI_API_KEY", "")
     require(bool(key), "OPENAI_API_KEY is unset")
-    conn = http.client.HTTPSConnection("api.openai.com", timeout=TIMEOUT)
+    conn = http_client.HTTPSConnection("api.openai.com", timeout=TIMEOUT)
     start = time.monotonic_ns()
     try:
         headers = {"Authorization":"Bearer "+key,"Accept":"application/json"}
@@ -280,14 +280,14 @@ def http(method, endpoint, body=None):
                 blob.extend(chunk)
         except KeyboardInterrupt:
             return "PARTIAL_INTERRUPTED", r.status, bytes(blob), r.getheader("x-request-id"), time.monotonic_ns()-start
-        except (OSError,http.client.HTTPException):
+        except (OSError,http_client.HTTPException):
             return "PARTIAL_TRANSPORT", r.status, bytes(blob), r.getheader("x-request-id"), time.monotonic_ns()-start
         if r.length not in (0,None) and len(blob) <= MAX_REPLY:
             return "PARTIAL_TRANSPORT", r.status, bytes(blob), r.getheader("x-request-id"), time.monotonic_ns()-start
         if len(blob)>MAX_REPLY:
             return "OVERSIZE", r.status, bytes(blob), r.getheader("x-request-id"), time.monotonic_ns()-start
         return "RECEIVED", r.status, bytes(blob), r.getheader("x-request-id"), time.monotonic_ns()-start
-    except (OSError,http.client.HTTPException):
+    except (OSError,http_client.HTTPException):
         return "TRANSPORT_ERROR",None,None,None,time.monotonic_ns()-start
     finally:
         conn.close()

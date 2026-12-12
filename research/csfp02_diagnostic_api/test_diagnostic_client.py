@@ -7,7 +7,7 @@ import shutil
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 import zipfile
 import diagnostic_client as x
 
@@ -163,6 +163,34 @@ class Tests(unittest.TestCase):
             (provider(self.item,output=[{"type":"message","role":"assistant","status":"completed",
                                          "content":[{"type":"refusal","refusal":"synthetic"}]}]),200,"REFUSED")):
             self.assertEqual(x.classify(blob,status,self.item,"time","r"),(expected,None))
+    def test_http_transport_uses_real_connection_without_network(self):
+        conn = MagicMock()
+        response = MagicMock()
+        response.status = 200
+        response.length = None
+        response.read1.side_effect = [b'{"ok":true}', b""]
+        response.getheader.return_value = "synthetic-request-id"
+        conn.getresponse.return_value = response
+        with patch.dict(os.environ, {"OPENAI_API_KEY":"synthetic-key"}), \
+             patch.object(x.http_client, "HTTPSConnection", return_value=conn) as constructor:
+            result = x.http("POST", "/v1/responses", b"synthetic-body")
+        constructor.assert_called_once_with("api.openai.com", timeout=x.TIMEOUT)
+        conn.request.assert_called_once_with(
+            "POST", "/v1/responses", body=b"synthetic-body",
+            headers={"Authorization":"Bearer synthetic-key",
+                     "Accept":"application/json",
+                     "Content-Type":"application/json"})
+        conn.close.assert_called_once_with()
+        self.assertEqual(result, ("RECEIVED", 200, b'{"ok":true}',
+                                  "synthetic-request-id", result[4]))
+    def test_http_transport_handles_connection_error_without_network(self):
+        conn = MagicMock()
+        conn.request.side_effect = OSError("synthetic transport failure")
+        with patch.dict(os.environ, {"OPENAI_API_KEY":"synthetic-key"}), \
+             patch.object(x.http_client, "HTTPSConnection", return_value=conn):
+            result = x.http("POST", "/v1/responses", b"synthetic-body")
+        self.assertEqual(result[0:4], ("TRANSPORT_ERROR", None, None, None))
+        conn.close.assert_called_once_with()
     def test_run_archive_byte_reproducibility(self):
         s=self.execute(self.accept)
         self.assertEqual(s["result_counts"]["SCHEMA_VALID_ONLY"],2)
