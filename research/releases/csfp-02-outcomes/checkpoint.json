@@ -1,0 +1,13 @@
+{
+  "approval_bundle_sha256": "b5c7544ed4d3e9e76ab2a658237d38c3e084dc473b1aec36b485e106c5fddf8e",
+  "archived_requests_verified": 200,
+  "diagnostic_acceptance": "HOLD",
+  "manuscript_submission": "HOLD",
+  "new_inference_requests": 0,
+  "observed_outcome_lock_sha256": "1f20e67bb1d972ce8351d6e3096355e37723fa9e4bc9c9cee6b364c98874fb85",
+  "original_execution_archive_sha256": "aa150acd9049b5be7ba258c2d6f8d30300335f83bd8b7eed251fcbf610455af7",
+  "planned_cases": 100,
+  "scope": "checkpoint metadata only; no outcomes or diagnosis material",
+  "source_commit": "4184d48b338291f620d60d4a79c816432a49f761",
+  "study_id": "CSFP-02"
+}
